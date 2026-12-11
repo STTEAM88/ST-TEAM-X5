@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ST-TEAM-X5 • LIGHTNING EDITION</title>
+  <title>ST-TEAM-X5 • CONTINUOUS LIGHTNING & LIVE HISTORY</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -31,6 +31,15 @@
       width: 100%;
       height: 100%;
       z-index: 1;
+      pointer-events: none;
+    }
+
+    #x5BoltCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 260;
       pointer-events: none;
     }
 
@@ -85,7 +94,6 @@
       100% { transform: rotate(360deg); }
     }
 
-    /* Gentle Soft Pop for Next Round Ball */
     @keyframes gentleBallPop {
       0%, 100% {
         transform: scale(1);
@@ -97,41 +105,20 @@
       }
     }
 
-    /* Sky Lightning Strike Overlay */
-    .x5-lightning-strike {
-      position: fixed;
-      top: -8%;
-      left: 50%;
-      width: 140px;
-      height: 115vh;
-      transform: translateX(-50%) scaleY(0.2);
-      opacity: 0;
-      z-index: 380;
-      pointer-events: none;
-      transition: transform 0.16s ease-out, opacity 0.18s ease-out;
-      filter: drop-shadow(0 0 18px #38bdf8) drop-shadow(0 0 36px #e879f9) drop-shadow(0 0 54px #ffffff);
-    }
-
-    .x5-lightning-strike.bolt-hit {
-      opacity: 1;
-      transform: translateX(-50%) scaleY(1);
-    }
-
     .x5-sky-flash {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at 50% 20%, rgba(186, 230, 253, 0.35), rgba(56, 189, 248, 0.14) 50%, transparent 80%);
+      background: radial-gradient(circle at 50% 18%, rgba(186, 230, 253, 0.22), rgba(56, 189, 248, 0.08) 52%, transparent 85%);
       opacity: 0;
-      z-index: 350;
+      z-index: 250;
       pointer-events: none;
-      transition: opacity 0.18s ease-out;
+      transition: opacity 0.14s ease-out;
     }
 
     .x5-sky-flash.flash-on {
       opacity: 1;
     }
 
-    /* Floating Bubble (X3 Style) */
     .x5-bubble {
       position: fixed;
       left: 0;
@@ -186,7 +173,6 @@
       display: block;
     }
 
-    /* Movable Panel (X3 Frame & Corner Accents + Dark Lighting) */
     .x5-panel {
       position: fixed;
       left: 0;
@@ -327,7 +313,6 @@
       display: none !important;
     }
 
-    /* Lock View */
     .x5-lock {
       display: flex;
       flex-direction: column;
@@ -437,7 +422,6 @@
       min-height: 12px;
     }
 
-    /* Main Signal Content */
     .x5-main-box {
       position: relative;
       z-index: 10;
@@ -446,7 +430,6 @@
       gap: 7px;
     }
 
-    /* Big Glowing Period ID */
     .x5-period-card {
       width: 100%;
       background: linear-gradient(90deg, rgba(15, 28, 52, 0.95), rgba(26, 16, 48, 0.95));
@@ -496,7 +479,6 @@
       text-shadow: 0 0 10px rgba(232, 121, 249, 0.75);
     }
 
-    /* Big 30s Timer + Big BIG/SMALL Zone */
     .x5-hero-row {
       display: grid;
       grid-template-columns: 104px 1fr;
@@ -575,7 +557,6 @@
     .cp-r { color: #f87171; background: rgba(127, 29, 29, 0.45); border: 1px solid #f87171; }
     .cp-v { color: #e879f9; background: rgba(88, 28, 135, 0.45); border: 1px solid #c084fc; }
 
-    /* Shiny Dual-Color 0-9 Balls Matching Reference */
     .x5-ball {
       position: relative;
       border-radius: 50%;
@@ -631,20 +612,19 @@
       justify-items: center;
     }
 
-    /* Gentle Pop on Next Round Ball */
     .x5-ball.gentle-pop {
       animation: gentleBallPop 1.25s ease-in-out infinite;
       border-color: #ffffff;
       z-index: 5;
     }
 
-    /* Upgraded Illuminated History with Matching Balls */
+    /* Updated Live Neon History */
     .x5-hist-box {
-      background: linear-gradient(180deg, rgba(13, 20, 36, 0.95), rgba(7, 11, 20, 0.98));
-      border: 1px solid rgba(192, 132, 252, 0.48);
+      background: linear-gradient(180deg, rgba(15, 24, 44, 0.96), rgba(7, 11, 20, 0.98));
+      border: 1.2px solid rgba(125, 211, 252, 0.58);
       border-radius: 11px;
       padding: 6px 8px;
-      box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.14);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.18), inset 0 0 12px rgba(192, 132, 252, 0.14);
     }
 
     .x5-hist-top {
@@ -659,6 +639,14 @@
       margin-bottom: 5px;
     }
 
+    .x5-hist-live-tag {
+      color: #4ade80;
+      background: rgba(20, 83, 45, 0.4);
+      border: 1px solid rgba(74, 222, 128, 0.6);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
     .x5-hist-list {
       display: flex;
       flex-direction: column;
@@ -670,15 +658,36 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      background: rgba(19, 28, 48, 0.85);
-      border: 1px solid rgba(125, 211, 252, 0.25);
-      box-shadow: 0 0 8px rgba(56, 189, 248, 0.12);
+      background: rgba(20, 30, 52, 0.9);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.14);
       border-radius: 8px;
       padding: 4px 8px;
       font-family: 'Orbitron', sans-serif;
       font-size: 8.5px;
       font-weight: 800;
       color: #f8fafc;
+    }
+
+    .x5-hist-item.latest-row {
+      border-color: rgba(232, 121, 249, 0.72);
+      background: linear-gradient(90deg, rgba(30, 41, 72, 0.95), rgba(46, 20, 68, 0.92));
+      box-shadow: 0 0 12px rgba(232, 121, 249, 0.28);
+    }
+
+    .x5-hist-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .x5-row-badge {
+      font-size: 6.8px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(232, 121, 249, 0.24);
+      border: 1px solid rgba(232, 121, 249, 0.65);
+      color: #f5d0fe;
     }
 
     .x5-hist-meta {
@@ -688,9 +697,9 @@
     }
 
     .x5-hist-size {
-      color: #e879f9;
+      color: #7dd3fc;
       font-size: 8px;
-      text-shadow: 0 0 8px rgba(232, 121, 249, 0.5);
+      text-shadow: 0 0 8px rgba(125, 211, 252, 0.5);
     }
   </style>
 </head>
@@ -699,21 +708,7 @@
   <canvas id="x5BgCanvas"></canvas>
   <div class="x5-bg-grid"></div>
   <div class="x5-sky-flash" id="x5SkyFlash"></div>
-
-  <!-- Sky Lightning Bolt Strike -->
-  <div class="x5-lightning-strike" id="x5LightningBolt">
-    <svg viewBox="0 0 140 520" width="140" height="100%" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="boltGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="45%" stop-color="#7dd3fc" />
-          <stop offset="85%" stop-color="#e879f9" />
-          <stop offset="100%" stop-color="#ffffff" />
-        </linearGradient>
-      </defs>
-      <polygon points="72,0 32,165 68,165 24,335 66,335 44,520 118,285 76,285 116,130 78,130" fill="url(#boltGrad)" />
-    </svg>
-  </div>
+  <canvas id="x5BoltCanvas"></canvas>
 
   <template id="x5LogoTpl">
     <svg class="x5-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -754,7 +749,7 @@
           </div>
           <div class="x5-title">ST-TEAM-X5</div>
         </div>
-        <span class="x5-live-pill">⚡ BOLT</span>
+        <span class="x5-live-pill">⚡ STORM</span>
       </div>
 
       <div id="x5LockView" class="x5-lock">
@@ -818,7 +813,7 @@
         <div class="x5-hist-box">
           <div class="x5-hist-top">
             <span>BALL HISTORY</span>
-            <span>30S SYNC</span>
+            <span class="x5-hist-live-tag">● LIVE SYNC</span>
           </div>
           <div class="x5-hist-list" id="x5HistList"></div>
         </div>
@@ -837,7 +832,7 @@
     const PASS_KEY = 'TUSHAR4T7';
     const CYCLE_SEC = 30;
     let lastSlot = -1;
-    let boltBusy = false;
+    let activeBolts = [];
 
     function getWorldSlot() {
       const nowSec = Math.floor(Date.now() / 1000);
@@ -882,9 +877,13 @@
       for (let i = 1; i <= 3; i++) {
         const s = currentSlot - i;
         const d = calcX5Signal(s);
+        const isLatest = i === 1;
         html += `
-          <div class="x5-hist-item">
-            <span>#${getShortPeriod(s)}</span>
+          <div class="x5-hist-item ${isLatest ? 'latest-row' : ''}">
+            <div class="x5-hist-left">
+              <span>#${getShortPeriod(s)}</span>
+              ${isLatest ? '<span class="x5-row-badge">LATEST</span>' : ''}
+            </div>
             <div class="x5-hist-meta">
               <span class="x5-hist-size">${d.size}</span>
               <span class="x5-ball ball-sm ${getBallClass(d.num)}">${d.num}</span>
@@ -912,32 +911,98 @@
       renderHistory(slot);
     }
 
-    /* Lightning Strike From Sky When 30s Timer Resets */
-    function triggerSkyLightning(afterStrikeCb) {
-      const unlocked = !document.getElementById('x5SignalView').classList.contains('hidden');
-      if (!unlocked || boltBusy) {
-        if (typeof afterStrikeCb === 'function') afterStrikeCb();
-        return;
+    /* Continuous Sky Lightning Strikes From Start to End */
+    function spawnLightningBolt(w, h, heavy = false) {
+      const pts = [];
+      let x = Math.random() * w * 0.86 + w * 0.07;
+      let y = 0;
+      const steps = 9;
+      pts.push({ x, y });
+
+      for (let i = 1; i <= steps; i++) {
+        y = (h / steps) * i;
+        x += (Math.random() - 0.5) * (heavy ? 88 : 64);
+        x = Math.max(12, Math.min(w - 12, x));
+        pts.push({ x, y });
       }
-      boltBusy = true;
-      const bolt = document.getElementById('x5LightningBolt');
+
+      activeBolts.push({
+        pts,
+        alpha: 1,
+        width: heavy ? 4.2 : 2.6,
+        decay: heavy ? 0.045 : 0.065
+      });
+
       const flash = document.getElementById('x5SkyFlash');
-
-      bolt.classList.add('bolt-hit');
-      flash.classList.add('flash-on');
-      if (typeof afterStrikeCb === 'function') afterStrikeCb();
-
-      setTimeout(() => {
-        flash.classList.remove('flash-on');
-      }, 220);
-
-      setTimeout(() => {
-        bolt.classList.remove('bolt-hit');
-        boltBusy = false;
-      }, 460);
+      if (flash) {
+        flash.classList.add('flash-on');
+        setTimeout(() => flash.classList.remove('flash-on'), heavy ? 200 : 95);
+      }
     }
 
-    function syncX5Engine(initial = false) {
+    function startContinuousSkyLightning() {
+      const canvas = document.getElementById('x5BoltCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      // Immediate strike on link open
+      spawnLightningBolt(w, h, true);
+      setTimeout(() => spawnLightningBolt(w, h, false), 180);
+
+      // Continuous lightning strikes throughout session
+      setInterval(() => {
+        spawnLightningBolt(w, h, false);
+        if (Math.random() > 0.55) {
+          setTimeout(() => spawnLightningBolt(w, h, false), 140);
+        }
+      }, 950);
+
+      function drawFrame() {
+        ctx.clearRect(0, 0, w, h);
+
+        for (let i = activeBolts.length - 1; i >= 0; i--) {
+          const b = activeBolts[i];
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, b.alpha);
+          ctx.beginPath();
+          ctx.moveTo(b.pts[0].x, b.pts[0].y);
+          for (let j = 1; j < b.pts.length; j++) {
+            ctx.lineTo(b.pts[j].x, b.pts[j].y);
+          }
+
+          ctx.strokeStyle = '#7dd3fc';
+          ctx.shadowColor = '#38bdf8';
+          ctx.shadowBlur = 18;
+          ctx.lineWidth = b.width + 2.2;
+          ctx.stroke();
+
+          ctx.strokeStyle = '#ffffff';
+          ctx.shadowColor = '#e879f9';
+          ctx.shadowBlur = 10;
+          ctx.lineWidth = Math.max(1.2, b.width * 0.65);
+          ctx.stroke();
+          ctx.restore();
+
+          b.alpha -= b.decay;
+          if (b.alpha <= 0) activeBolts.splice(i, 1);
+        }
+
+        requestAnimationFrame(drawFrame);
+      }
+
+      requestAnimationFrame(drawFrame);
+    }
+
+    function syncX5Engine() {
       const { slot, rem } = getWorldSlot();
       const tEl = document.getElementById('x5Timer30');
       if (tEl) {
@@ -947,18 +1012,20 @@
       if (slot !== lastSlot) {
         const prevSlot = lastSlot;
         lastSlot = slot;
-        if (!initial && prevSlot !== -1) {
-          triggerSkyLightning(() => renderX5Slot(slot));
-        } else {
-          renderX5Slot(slot);
+        renderX5Slot(slot);
+        if (prevSlot !== -1) {
+          spawnLightningBolt(window.innerWidth, window.innerHeight, true);
+          setTimeout(() => spawnLightningBolt(window.innerWidth, window.innerHeight, true), 150);
         }
+      } else {
+        renderHistory(slot);
       }
     }
 
     function syncX5Now() {
-      const { slot } = getWorldSlot();
-      lastSlot = slot;
-      triggerSkyLightning(() => renderX5Slot(slot));
+      lastSlot = -1;
+      syncX5Engine();
+      spawnLightningBolt(window.innerWidth, window.innerHeight, true);
     }
 
     function startX5PulseBg() {
@@ -1021,7 +1088,7 @@
       document.getElementById('x5LockView').classList.add('hidden');
       document.getElementById('x5SignalView').classList.remove('hidden');
       lastSlot = -1;
-      syncX5Engine(true);
+      syncX5Engine();
     }
 
     function attachDrag(el, handle, onTap) {
@@ -1082,6 +1149,7 @@
     (function initX5() {
       startX5PulseBg();
       mountX5Logos();
+      startContinuousSkyLightning();
 
       const bubble = document.getElementById('x5Bubble');
       const panel = document.getElementById('x5Panel');
@@ -1101,8 +1169,8 @@
         document.getElementById('x5SignalView').classList.remove('hidden');
       }
 
-      syncX5Engine(true);
-      setInterval(() => syncX5Engine(false), 1000);
+      syncX5Engine();
+      setInterval(syncX5Engine, 1000);
     })();
   </script>
 </body>
