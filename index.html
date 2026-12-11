@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ST-TEAM-X5 • COSMIC SIGNAL PANEL</title>
+  <title>ST-TEAM-X5 • SIGNAL PANEL</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -20,28 +20,26 @@
     html, body {
       min-height: 100%;
       width: 100%;
-      background: #05030d;
+      background: #04020b;
       color: #f5f3ff;
       overflow-x: hidden;
     }
 
-    .x5-bg-grid {
+    .x5-bg {
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.22), transparent 45%),
-        radial-gradient(circle at 80% 30%, rgba(129, 140, 248, 0.16), transparent 45%),
+        radial-gradient(circle at 25% 20%, rgba(168, 85, 247, 0.2), transparent 45%),
+        radial-gradient(circle at 80% 35%, rgba(99, 102, 241, 0.16), transparent 45%),
         radial-gradient(circle at 50% 85%, rgba(192, 132, 252, 0.14), transparent 50%),
-        linear-gradient(rgba(168, 85, 247, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+        linear-gradient(180deg, #070414 0%, #030208 100%);
       z-index: 0;
       pointer-events: none;
     }
 
-    @keyframes pulseViolet {
+    @keyframes violetPulse {
       0%, 100% {
-        box-shadow: 0 0 18px rgba(168, 85, 247, 0.45), 0 0 36px rgba(129, 140, 248, 0.2);
+        box-shadow: 0 0 18px rgba(168, 85, 247, 0.45), 0 0 34px rgba(129, 140, 248, 0.2);
       }
       50% {
         box-shadow: 0 0 28px rgba(192, 132, 252, 0.75), 0 0 48px rgba(168, 85, 247, 0.35);
@@ -49,7 +47,7 @@
     }
 
     /* Floating ST TEAM Bubble */
-    .x5-float-bubble {
+    .x5-bubble {
       position: fixed;
       left: 0;
       top: 0;
@@ -58,7 +56,7 @@
       border-radius: 50%;
       padding: 2.5px;
       background: linear-gradient(135deg, #e879f9, #8b5cf6, #6366f1);
-      animation: pulseViolet 2.2s ease-in-out infinite;
+      animation: violetPulse 2.2s ease-in-out infinite;
       z-index: 400;
       touch-action: none;
       user-select: none;
@@ -66,11 +64,11 @@
       cursor: pointer;
     }
 
-    .x5-float-bubble-in {
+    .x5-bubble-in {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, #241446, #05030d 82%);
+      background: radial-gradient(circle at 30% 25%, #241446, #04020b 82%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -84,8 +82,8 @@
       display: block;
     }
 
-    /* Lock Screen Overlay */
-    .x5-lock-screen {
+    /* Lock Screen */
+    .x5-lock-wrap {
       position: relative;
       z-index: 10;
       min-height: 100vh;
@@ -97,29 +95,29 @@
 
     .x5-lock-card {
       width: 100%;
-      max-width: 350px;
+      max-width: 340px;
       background: linear-gradient(170deg, rgba(22, 12, 46, 0.96), rgba(8, 5, 18, 0.98));
       border: 1.5px solid rgba(192, 132, 252, 0.65);
       border-radius: 22px;
       padding: 22px 18px;
       text-align: center;
-      animation: pulseViolet 2.4s ease-in-out infinite;
+      animation: violetPulse 2.4s ease-in-out infinite;
     }
 
-    .x5-lock-logo-ring {
-      width: 78px;
-      height: 78px;
+    .x5-lock-ring {
+      width: 76px;
+      height: 76px;
       margin: 0 auto 12px;
       border-radius: 50%;
       padding: 3px;
       background: linear-gradient(135deg, #e879f9, #8b5cf6, #6366f1);
     }
 
-    .x5-lock-logo-core {
+    .x5-lock-core {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, #241446, #05030d 82%);
+      background: radial-gradient(circle at 30% 25%, #241446, #04020b 82%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -129,7 +127,6 @@
       font-family: 'Orbitron', sans-serif;
       font-size: 16px;
       font-weight: 900;
-      letter-spacing: 1px;
       color: #f5f3ff;
       margin-bottom: 4px;
     }
@@ -167,10 +164,9 @@
       font-weight: 900;
       letter-spacing: 1px;
       cursor: pointer;
-      box-shadow: 0 0 18px rgba(168, 85, 247, 0.5);
     }
 
-    .x5-err-msg {
+    .x5-err {
       color: #fb7185;
       font-size: 11px;
       font-weight: 700;
@@ -182,44 +178,43 @@
       display: none !important;
     }
 
-    /* Main Dashboard Shell */
-    .x5-app-shell {
+    /* Dashboard Layout */
+    .x5-dash {
       position: relative;
       z-index: 10;
-      max-width: 1080px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 12px;
       display: grid;
-      grid-template-columns: 225px 1fr;
+      grid-template-columns: 220px 1fr;
       gap: 14px;
       min-height: 100vh;
     }
 
     @media (max-width: 780px) {
-      .x5-app-shell {
+      .x5-dash {
         grid-template-columns: 1fr;
         padding: 10px;
         gap: 10px;
       }
-      .x5-sidebar {
+      .x5-side {
         flex-direction: row !important;
         align-items: center !important;
         justify-content: space-between !important;
         padding: 10px 12px !important;
       }
-      .x5-side-nav {
-        display: flex !important;
+      .x5-nav {
         flex-direction: row !important;
         gap: 6px !important;
         overflow-x: auto;
       }
-      .x5-side-footer-box {
+      .x5-side-note {
         display: none !important;
       }
     }
 
-    /* Sidebar */
-    .x5-sidebar {
+    /* Left Sidebar */
+    .x5-side {
       background: linear-gradient(180deg, rgba(20, 11, 42, 0.95), rgba(8, 5, 18, 0.98));
       border: 1.5px solid rgba(167, 139, 250, 0.45);
       border-radius: 20px;
@@ -230,7 +225,7 @@
       gap: 14px;
     }
 
-    .x5-side-brand {
+    .x5-brand {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -244,7 +239,7 @@
       border-radius: 50%;
       padding: 2.5px;
       background: linear-gradient(135deg, #e879f9, #8b5cf6, #6366f1);
-      box-shadow: 0 0 20px rgba(168, 85, 247, 0.45);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
     }
 
     .x5-side-core {
@@ -257,25 +252,25 @@
       justify-content: center;
     }
 
-    .x5-side-name {
+    .x5-brand-name {
       font-family: 'Orbitron', sans-serif;
       font-size: 13px;
       font-weight: 900;
-      color: #f5f3ff;
+      color: #ffffff;
     }
 
-    .x5-side-sub {
+    .x5-brand-sub {
       font-size: 10px;
       color: #c4b5fd;
     }
 
-    .x5-side-nav {
+    .x5-nav {
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .x5-nav-btn {
+    .x5-nav-item {
       background: transparent;
       border: 1px solid transparent;
       color: #cbd5e1;
@@ -288,14 +283,14 @@
       white-space: nowrap;
     }
 
-    .x5-nav-btn.active {
+    .x5-nav-item.active {
       background: linear-gradient(90deg, rgba(139, 92, 246, 0.35), rgba(192, 132, 252, 0.14));
       border-color: rgba(192, 132, 252, 0.6);
       color: #ffffff;
     }
 
-    .x5-side-footer-box {
-      background: rgba(12, 7, 28, 0.9);
+    .x5-side-note {
+      background: rgba(12, 7, 28, 0.92);
       border: 1px solid rgba(167, 139, 250, 0.35);
       border-radius: 14px;
       padding: 10px;
@@ -304,104 +299,23 @@
       line-height: 1.45;
     }
 
-    /* Main Content Column */
-    .x5-main-col {
+    /* Right Main Panel */
+    .x5-right {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    /* Top Status & Stats Row */
-    .x5-top-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: linear-gradient(90deg, rgba(20, 11, 42, 0.92), rgba(11, 6, 25, 0.95));
-      border: 1.5px solid rgba(167, 139, 250, 0.45);
-      border-radius: 16px;
-      padding: 9px 14px;
-      flex-wrap: wrap;
-    }
-
-    .x5-net-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(139, 92, 246, 0.18);
-      border: 1px solid rgba(192, 132, 252, 0.6);
-      color: #e9d5ff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .x5-net-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 8px #4ade80;
-    }
-
-    .x5-net-ping {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 10px;
-      color: #c4b5fd;
-    }
-
-    .x5-stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 520px) {
-      .x5-stats-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .x5-stat-card {
-      background: linear-gradient(160deg, rgba(22, 12, 46, 0.94), rgba(9, 5, 20, 0.98));
-      border: 1px solid rgba(167, 139, 250, 0.4);
-      border-radius: 15px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .x5-stat-lbl {
-      font-size: 10px;
-      color: #c4b5fd;
-      font-weight: 600;
-    }
-
-    .x5-stat-val {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 15px;
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .x5-stat-sub {
-      font-size: 10px;
-      color: #4ade80;
-      font-weight: 700;
-    }
-
-    /* Hero Signal Box */
-    .x5-hero-card {
-      background: linear-gradient(165deg, rgba(24, 13, 50, 0.96), rgba(8, 5, 18, 0.99));
-      border: 1.5px solid rgba(192, 132, 252, 0.65);
+    /* Merged Main Signal Card (Timer + Current Signal + Auto Sync) */
+    .x5-signal-box {
+      background: linear-gradient(165deg, rgba(23, 12, 48, 0.96), rgba(8, 5, 18, 0.99));
+      border: 1.5px solid rgba(192, 132, 252, 0.72);
       border-radius: 20px;
       padding: 14px;
-      animation: pulseViolet 2.5s ease-in-out infinite;
+      animation: violetPulse 2.5s ease-in-out infinite;
     }
 
-    .x5-hero-head {
+    .x5-box-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -410,44 +324,62 @@
       flex-wrap: wrap;
     }
 
-    .x5-hero-title {
+    .x5-box-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-family: 'Orbitron', sans-serif;
       font-size: 12px;
       font-weight: 900;
-      color: #f5f3ff;
+      color: #ffffff;
     }
 
-    .x5-periods-inline {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .x5-p-now {
+    .x5-ver-tag {
+      font-size: 9px;
+      background: rgba(139, 92, 246, 0.25);
+      border: 1px solid rgba(192, 132, 252, 0.5);
       color: #e9d5ff;
+      padding: 2px 7px;
+      border-radius: 6px;
     }
 
-    .x5-p-nxt {
-      color: #e879f9;
+    .x5-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #e9d5ff;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
-    .x5-hero-body {
+    .x5-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    .x5-hero-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
+      padding: 6px 0 12px;
+      border-bottom: 1px solid rgba(167, 139, 250, 0.2);
     }
 
-    .x5-timer-circle {
-      width: 92px;
-      height: 92px;
+    .x5-circle-timer {
+      width: 96px;
+      height: 96px;
       border-radius: 50%;
       border: 4px solid #c084fc;
-      box-shadow: 0 0 20px rgba(192, 132, 252, 0.4), inset 0 0 14px rgba(139, 92, 246, 0.3);
+      box-shadow: 0 0 20px rgba(192, 132, 252, 0.42), inset 0 0 14px rgba(139, 92, 246, 0.3);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -456,135 +388,107 @@
       flex-shrink: 0;
     }
 
-    .x5-timer-num {
+    .x5-circle-sec {
       font-family: 'Orbitron', sans-serif;
       font-size: 18px;
       font-weight: 900;
       color: #ffffff;
     }
 
-    .x5-timer-lbl {
-      font-size: 9px;
+    .x5-circle-lbl {
+      font-size: 9.5px;
       color: #c4b5fd;
       margin-top: 2px;
     }
 
-    .x5-signal-center {
+    .x5-current-side {
       flex: 1;
       min-width: 170px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
-    .x5-sig-top {
+    .x5-cur-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: #d8b4fe;
+    }
+
+    .x5-cur-main {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .x5-num-cube {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
+    .x5-sig-word {
       font-family: 'Orbitron', sans-serif;
       font-size: 22px;
       font-weight: 900;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+      letter-spacing: 1px;
     }
 
-    .x5-color-badge {
+    .sw-green { color: #4ade80; text-shadow: 0 0 14px rgba(74, 222, 128, 0.5); }
+    .sw-red { color: #f87171; text-shadow: 0 0 14px rgba(248, 113, 113, 0.5); }
+    .sw-violet { color: #e879f9; text-shadow: 0 0 14px rgba(232, 121, 249, 0.55); }
+
+    .x5-num-pill {
       font-family: 'Orbitron', sans-serif;
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 900;
-      letter-spacing: 1.2px;
-      padding: 6px 15px;
-      border-radius: 12px;
+      color: #ffffff;
+      background: rgba(139, 92, 246, 0.28);
+      border: 1px solid rgba(192, 132, 252, 0.65);
+      padding: 4px 10px;
+      border-radius: 9px;
     }
 
-    .cb-green {
-      color: #4ade80;
-      background: rgba(16, 185, 129, 0.2);
-      border: 1.5px solid #4ade80;
-      box-shadow: 0 0 14px rgba(74, 222, 128, 0.45);
-    }
-
-    .cb-red {
-      color: #f87171;
-      background: rgba(239, 68, 68, 0.2);
-      border: 1.5px solid #f87171;
-      box-shadow: 0 0 14px rgba(248, 113, 113, 0.45);
-    }
-
-    .cb-violet {
-      color: #e879f9;
-      background: rgba(192, 132, 252, 0.22);
-      border: 1.5px solid #e879f9;
-      box-shadow: 0 0 14px rgba(232, 121, 249, 0.48);
-    }
-
-    .nc-green {
-      background: radial-gradient(circle at 30% 25%, #86efac, #16a34a 70%, #052e16 100%);
-      border: 1.5px solid #4ade80;
-    }
-
-    .nc-red {
-      background: radial-gradient(circle at 30% 25%, #fca5a5, #dc2626 70%, #450a0a 100%);
-      border: 1.5px solid #f87171;
-    }
-
-    .nc-violet {
-      background: radial-gradient(circle at 30% 25%, #e879f9, #9333ea 70%, #2e1065 100%);
-      border: 1.5px solid #e879f9;
-    }
-
-    .x5-size-pill-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .x5-period-line {
       font-size: 11px;
       color: #c4b5fd;
+      font-weight: 600;
     }
 
-    .x5-size-tag {
+    .x5-foot-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .x5-size-txt {
       font-family: 'Orbitron', sans-serif;
       font-size: 12px;
       font-weight: 900;
-      letter-spacing: 1.5px;
       color: #f5d0fe;
-      background: rgba(139, 92, 246, 0.25);
-      border: 1px solid rgba(232, 121, 249, 0.55);
-      padding: 3px 10px;
-      border-radius: 8px;
+      letter-spacing: 1px;
     }
 
-    .x5-sync-btn {
+    .x5-auto-btn {
       border: none;
-      border-radius: 13px;
-      padding: 11px 16px;
+      border-radius: 12px;
+      padding: 10px 18px;
       background: linear-gradient(90deg, #7c3aed, #a855f7, #e879f9);
       color: #ffffff;
       font-family: 'Orbitron', sans-serif;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 900;
       letter-spacing: 0.8px;
       cursor: pointer;
       box-shadow: 0 0 16px rgba(168, 85, 247, 0.45);
     }
 
-    /* Signal History Table */
-    .x5-history-card {
+    /* Signal History Card directly below */
+    .x5-history-box {
       background: linear-gradient(170deg, rgba(20, 11, 42, 0.95), rgba(8, 5, 18, 0.98));
-      border: 1.5px solid rgba(167, 139, 250, 0.45);
-      border-radius: 18px;
-      padding: 12px 14px;
+      border: 1.5px solid rgba(192, 132, 252, 0.65);
+      border-radius: 20px;
+      padding: 14px;
     }
 
-    .x5-hist-top {
+    .x5-hist-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -593,17 +497,22 @@
 
     .x5-hist-title {
       font-family: 'Orbitron', sans-serif;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 900;
-      color: #f5f3ff;
+      color: #ffffff;
     }
 
-    .x5-hist-sub {
-      font-size: 10px;
-      color: #c4b5fd;
+    .x5-view-pill {
+      font-size: 10.5px;
+      color: #e9d5ff;
+      background: rgba(139, 92, 246, 0.2);
+      border: 1px solid rgba(192, 132, 252, 0.5);
+      padding: 4px 10px;
+      border-radius: 9px;
+      font-weight: 700;
     }
 
-    .x5-table-wrap {
+    .x5-table-scroll {
       width: 100%;
       overflow-x: auto;
     }
@@ -611,26 +520,26 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 11.5px;
+      font-size: 12px;
     }
 
     th {
       text-align: left;
       color: #c4b5fd;
       font-weight: 700;
-      padding: 6px 8px;
+      padding: 7px 8px;
       border-bottom: 1px solid rgba(167, 139, 250, 0.25);
     }
 
     td {
-      padding: 7px 8px;
+      padding: 8px;
       border-bottom: 1px solid rgba(167, 139, 250, 0.14);
       color: #f5f3ff;
       font-weight: 600;
       white-space: nowrap;
     }
 
-    .dot-inline {
+    .s-dot {
       display: inline-block;
       width: 8px;
       height: 8px;
@@ -638,24 +547,19 @@
       margin-right: 6px;
     }
 
-    .d-green { background: #4ade80; box-shadow: 0 0 6px #4ade80; }
-    .d-red { background: #f87171; box-shadow: 0 0 6px #f87171; }
-    .d-violet { background: #e879f9; box-shadow: 0 0 6px #e879f9; }
+    .sd-green { background: #4ade80; box-shadow: 0 0 6px #4ade80; }
+    .sd-red { background: #f87171; box-shadow: 0 0 6px #f87171; }
+    .sd-violet { background: #e879f9; box-shadow: 0 0 6px #e879f9; }
 
-    .win-badge {
+    .res-win {
       color: #4ade80;
-      background: rgba(74, 222, 128, 0.14);
-      border: 1px solid rgba(74, 222, 128, 0.45);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 10px;
       font-weight: 800;
     }
   </style>
 </head>
 <body>
 
-  <div class="x5-bg-grid"></div>
+  <div class="x5-bg"></div>
 
   <template id="x5LogoTpl">
     <svg class="x5-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -674,127 +578,105 @@
     </svg>
   </template>
 
-  <!-- Floating Movable Bubble -->
-  <div class="x5-float-bubble" id="x5Bubble">
-    <div class="x5-float-bubble-in" id="x5BubbleLogo"></div>
+  <!-- Floating Movable ST TEAM Bubble -->
+  <div class="x5-bubble" id="x5Bubble">
+    <div class="x5-bubble-in" id="x5BubbleLogo"></div>
   </div>
 
   <!-- Lock Gate -->
-  <div class="x5-lock-screen" id="x5LockScreen">
+  <div class="x5-lock-wrap" id="x5LockWrap">
     <div class="x5-lock-card">
-      <div class="x5-lock-logo-ring">
-        <div class="x5-lock-logo-core" id="x5LockLogo"></div>
+      <div class="x5-lock-ring">
+        <div class="x5-lock-core" id="x5LockLogo"></div>
       </div>
       <div class="x5-lock-title">ST-TEAM-X5</div>
-      <div class="x5-lock-sub">Cosmic Color Signal Panel</div>
+      <div class="x5-lock-sub">Enter Access Key</div>
       <input type="password" id="x5PassInput" class="x5-key-input" placeholder="ENTER ACCESS KEY" />
-      <button class="x5-unlock-btn" onclick="unlockX5()">UNLOCK PANEL</button>
-      <div class="x5-err-msg" id="x5Err"></div>
+      <button class="x5-unlock-btn" onclick="unlockX5()">UNLOCK</button>
+      <div class="x5-err" id="x5Err"></div>
     </div>
   </div>
 
-  <!-- Full Dashboard View -->
-  <div class="x5-app-shell hidden" id="x5Dashboard">
+  <!-- Dashboard View with Merged Signal + History -->
+  <div class="x5-dash hidden" id="x5Dash">
 
-    <!-- Sidebar -->
-    <aside class="x5-sidebar">
-      <div class="x5-side-brand">
+    <aside class="x5-side">
+      <div class="x5-brand">
         <div class="x5-side-ring">
           <div class="x5-side-core" id="x5SideLogo"></div>
         </div>
-        <div class="x5-side-name">ST-TEAM-X5</div>
-        <div class="x5-side-sub">Cosmic Signal Hub</div>
+        <div class="x5-brand-name">ST-TEAM-X5</div>
+        <div class="x5-brand-sub">Signal Bot Panel</div>
       </div>
 
-      <nav class="x5-side-nav">
-        <button class="x5-nav-btn active" onclick="scrollToSec('secHero', this)">Dashboard</button>
-        <button class="x5-nav-btn" onclick="scrollToSec('secStats', this)">Network</button>
-        <button class="x5-nav-btn" onclick="scrollToSec('secHistory', this)">History</button>
+      <nav class="x5-nav">
+        <button class="x5-nav-item active" onclick="goSec('secSignal', this)">Dashboard</button>
+        <button class="x5-nav-item" onclick="goSec('secSignal', this)">Signals</button>
+        <button class="x5-nav-item" onclick="goSec('secHistory', this)">History</button>
       </nav>
 
-      <div class="x5-side-footer-box">
-        <strong>NETWORK NODE:</strong><br/>
-        30s World Sync Active • Violet Core Engine
+      <div class="x5-side-note">
+        <strong>X5 VIOLET ENGINE</strong><br/>
+        30s Live Sync Active
       </div>
     </aside>
 
-    <!-- Main Column -->
-    <main class="x5-main-col">
+    <main class="x5-right">
 
-      <!-- Top Network Status Bar -->
-      <div class="x5-top-strip">
-        <span class="x5-net-pill"><span class="x5-net-dot"></span>NETWORK SYNCED</span>
-        <span class="x5-net-ping" id="x5PingTag">NODE LATENCY: 18ms</span>
-      </div>
-
-      <!-- Network & Accuracy Stats -->
-      <div class="x5-stats-row" id="secStats">
-        <div class="x5-stat-card">
-          <span class="x5-stat-lbl">Network Node</span>
-          <span class="x5-stat-val">X5-COSMIC</span>
-          <span class="x5-stat-sub">● Connected</span>
-        </div>
-        <div class="x5-stat-card">
-          <span class="x5-stat-lbl">Signal Accuracy</span>
-          <span class="x5-stat-val" id="x5StatAcc">94%</span>
-          <span class="x5-stat-sub">30s Slot Lock</span>
-        </div>
-        <div class="x5-stat-card">
-          <span class="x5-stat-lbl">Sync Cycle</span>
-          <span class="x5-stat-val">30 SEC</span>
-          <span class="x5-stat-sub">Auto Live</span>
-        </div>
-      </div>
-
-      <!-- Current Signal Hero Box -->
-      <section class="x5-hero-card" id="secHero">
-        <div class="x5-hero-head">
-          <span class="x5-hero-title">CURRENT SIGNAL • ST-TEAM-X5</span>
-          <div class="x5-periods-inline">
-            <span class="x5-p-now">PERIOD: <strong id="x5PeriodNow">1050941</strong></span>
-            <span class="x5-p-nxt">NEXT: <strong id="x5PeriodNext">1050942</strong></span>
+      <!-- Merged Timer + Current Signal Box -->
+      <section class="x5-signal-box" id="secSignal">
+        <div class="x5-box-head">
+          <div class="x5-box-title">
+            <span>ST-TEAM-X5</span>
+            <span class="x5-ver-tag">X5</span>
           </div>
+          <span class="x5-live-badge"><span class="x5-live-dot"></span>Live Signal</span>
         </div>
 
-        <div class="x5-hero-body">
-          <div class="x5-timer-circle">
-            <div class="x5-timer-num" id="x5TimerSec">00:26</div>
-            <div class="x5-timer-lbl">Time Left</div>
+        <div class="x5-hero-row">
+          <div class="x5-circle-timer">
+            <div class="x5-circle-sec" id="x5Sec">00:26</div>
+            <div class="x5-circle-lbl">Time Left</div>
           </div>
 
-          <div class="x5-signal-center">
-            <div class="x5-sig-top">
-              <div class="x5-num-cube nc-violet" id="x5NumCube">5</div>
-              <div class="x5-color-badge cb-violet" id="x5ColorBadge">VIOLET</div>
+          <div class="x5-current-side">
+            <div class="x5-cur-lbl">Current Signal</div>
+            <div class="x5-cur-main">
+              <span class="x5-sig-word sw-violet" id="x5SigWord">▲ VIOLET</span>
+              <span class="x5-num-pill" id="x5NumPill">#5</span>
             </div>
-            <div class="x5-size-pill-row">
-              <span>SIZE MODE:</span>
-              <span class="x5-size-tag" id="x5SizeTag">BIG</span>
+            <div class="x5-period-line">
+              Period: <strong id="x5PeriodNow">1050941</strong> • Next: <strong id="x5PeriodNext">1050942</strong>
             </div>
           </div>
+        </div>
 
-          <button class="x5-sync-btn" onclick="syncNowX5()">⚡ AUTO SYNC</button>
+        <div class="x5-foot-bar">
+          <div class="x5-size-txt">SIZE: <span id="x5SizeVal">BIG</span></div>
+          <button class="x5-auto-btn" onclick="syncNowX5()">⚡ Auto Sync</button>
         </div>
       </section>
 
-      <!-- Signal History Table -->
-      <section class="x5-history-card" id="secHistory">
-        <div class="x5-hist-top">
-          <span class="x5-hist-title">SIGNAL HISTORY</span>
-          <span class="x5-hist-sub">Recent 30s Slots</span>
+      <!-- Signal History Directly Below -->
+      <section class="x5-history-box" id="secHistory">
+        <div class="x5-hist-head">
+          <span class="x5-hist-title">Signal History</span>
+          <span class="x5-view-pill">Live Slots</span>
         </div>
-        <div class="x5-table-wrap">
+
+        <div class="x5-table-scroll">
           <table>
             <thead>
               <tr>
                 <th>Period</th>
                 <th>Number</th>
-                <th>Color</th>
+                <th>Signal</th>
                 <th>Size</th>
-                <th>Status</th>
+                <th>Result</th>
+                <th>Accuracy</th>
               </tr>
             </thead>
-            <tbody id="x5HistoryBody"></tbody>
+            <tbody id="x5HistBody"></tbody>
           </table>
         </div>
       </section>
@@ -819,88 +701,67 @@
       return String(1000000 + (slot % 8999999));
     }
 
-    function getColorData(num) {
+    function getColorInfo(num) {
       if (num === 0 || num === 5) {
-        return {
-          name: 'VIOLET',
-          cubeCls: 'x5-num-cube nc-violet',
-          badgeCls: 'x5-color-badge cb-violet',
-          dotCls: 'dot-inline d-violet'
-        };
+        return { name: 'VIOLET', wordCls: 'x5-sig-word sw-violet', dotCls: 's-dot sd-violet' };
       }
       if (num % 2 === 0) {
-        return {
-          name: 'RED',
-          cubeCls: 'x5-num-cube nc-red',
-          badgeCls: 'x5-color-badge cb-red',
-          dotCls: 'dot-inline d-red'
-        };
+        return { name: 'RED', wordCls: 'x5-sig-word sw-red', dotCls: 's-dot sd-red' };
       }
-      return {
-        name: 'GREEN',
-        cubeCls: 'x5-num-cube nc-green',
-        badgeCls: 'x5-color-badge cb-green',
-        dotCls: 'dot-inline d-green'
-      };
+      return { name: 'GREEN', wordCls: 'x5-sig-word sw-green', dotCls: 's-dot sd-green' };
     }
 
-    function calcX5Signal(slot) {
+    function calcSignal(slot) {
       const num = Math.abs((slot * 17 + 5) % 10);
       const size = num >= 5 ? 'BIG' : 'SMALL';
       const acc = 91 + Math.abs((slot * 3) % 7);
       return { num, size, acc };
     }
 
-    function renderHistoryRows(currentSlot) {
-      const tbody = document.getElementById('x5HistoryBody');
+    function renderHistory(currentSlot) {
+      const tbody = document.getElementById('x5HistBody');
       if (!tbody) return;
-      let html = '';
+      let rows = '';
       for (let i = 1; i <= 5; i++) {
         const s = currentSlot - i;
-        const d = calcX5Signal(s);
-        const col = getColorData(d.num);
-        html += `
+        const d = calcSignal(s);
+        const col = getColorInfo(d.num);
+        rows += `
           <tr>
             <td>${getShortPeriod(s)}</td>
-            <td><strong>${d.num}</strong></td>
+            <td>${d.num}</td>
             <td><span class="${col.dotCls}"></span>${col.name}</td>
             <td>${d.size}</td>
-            <td><span class="win-badge">SYNCED</span></td>
+            <td><span class="res-win">✓ WIN</span></td>
+            <td>${d.acc}%</td>
           </tr>
         `;
       }
-      tbody.innerHTML = html;
+      tbody.innerHTML = rows;
     }
 
     function renderSlot(slot) {
       document.getElementById('x5PeriodNow').textContent = getShortPeriod(slot);
       document.getElementById('x5PeriodNext').textContent = getShortPeriod(slot + 1);
 
-      const d = calcX5Signal(slot);
-      const col = getColorData(d.num);
+      const d = calcSignal(slot);
+      const col = getColorInfo(d.num);
 
-      const cube = document.getElementById('x5NumCube');
-      cube.textContent = String(d.num);
-      cube.className = col.cubeCls;
+      const sw = document.getElementById('x5SigWord');
+      sw.textContent = `▲ ${col.name}`;
+      sw.className = col.wordCls;
 
-      const badge = document.getElementById('x5ColorBadge');
-      badge.textContent = col.name;
-      badge.className = col.badgeCls;
+      document.getElementById('x5NumPill').textContent = `#${d.num}`;
+      document.getElementById('x5SizeVal').textContent = d.size;
 
-      document.getElementById('x5SizeTag').textContent = d.size;
-      document.getElementById('x5StatAcc').textContent = `${d.acc}%`;
-
-      const ping = 14 + Math.abs((slot * 7) % 15);
-      document.getElementById('x5PingTag').textContent = `NODE LATENCY: ${ping}ms`;
-
-      renderHistoryRows(slot);
+      renderHistory(slot);
     }
 
-    function syncX5Engine() {
+    function syncEngine() {
       const { slot, rem } = getWorldSlot();
-      const tEl = document.getElementById('x5TimerSec');
-      if (tEl) {
-        tEl.textContent = `00:${String(rem).padStart(2, '0')}`;
+      const secEl = document.getElementById('x5Sec');
+      if (secEl) {
+        secEl.textContent = `00:${String(rem).padStart(2, '0')}`;
       }
       if (slot !== lastSlot) {
         lastSlot = slot;
@@ -910,7 +771,7 @@
 
     function syncNowX5() {
       lastSlot = -1;
-      syncX5Engine();
+      syncEngine();
     }
 
     function unlockX5() {
@@ -921,24 +782,24 @@
         return;
       }
       err.innerText = '';
-      localStorage.setItem('st_x5_dash_unlocked', '1');
-      document.getElementById('x5LockScreen').classList.add('hidden');
-      document.getElementById('x5Dashboard').classList.remove('hidden');
+      localStorage.setItem('st_x5_panel_unlocked', '1');
+      document.getElementById('x5LockWrap').classList.add('hidden');
+      document.getElementById('x5Dash').classList.remove('hidden');
       lastSlot = -1;
-      syncX5Engine();
+      syncEngine();
     }
 
-    function toggleDashboardVisibility() {
-      const locked = !document.getElementById('x5LockScreen').classList.contains('hidden');
-      if (locked) return;
-      document.getElementById('x5Dashboard').classList.toggle('hidden');
+    function toggleDash() {
+      const isLocked = !document.getElementById('x5LockWrap').classList.contains('hidden');
+      if (isLocked) return;
+      document.getElementById('x5Dash').classList.toggle('hidden');
     }
 
-    function scrollToSec(id, btn) {
-      document.querySelectorAll('.x5-nav-btn').forEach(b => b.classList.remove('active'));
+    function goSec(id, btn) {
+      document.querySelectorAll('.x5-nav-item').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
-      const target = document.getElementById(id);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function mountLogos() {
@@ -1010,16 +871,16 @@
     (function initX5() {
       mountLogos();
       const bubble = document.getElementById('x5Bubble');
-      attachDrag(bubble, bubble, toggleDashboardVisibility);
+      attachDrag(bubble, bubble, toggleDash);
       bubble.setXY(window.innerWidth - 74, window.innerHeight - 78);
 
-      if (localStorage.getItem('st_x5_dash_unlocked') === '1') {
-        document.getElementById('x5LockScreen').classList.add('hidden');
-        document.getElementById('x5Dashboard').classList.remove('hidden');
+      if (localStorage.getItem('st_x5_panel_unlocked') === '1') {
+        document.getElementById('x5LockWrap').classList.add('hidden');
+        document.getElementById('x5Dash').classList.remove('hidden');
       }
 
-      syncX5Engine();
-      setInterval(syncX5Engine, 1000);
+      syncEngine();
+      setInterval(syncEngine, 1000);
     })();
   </script>
 </body>
