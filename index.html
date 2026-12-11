@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ST-TEAM-X5 • COSMIC VIOLET</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #04020a;
+    }
+
+    #x5CosmicCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .x5-violet-aura {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(139, 92, 246, 0.2), transparent 55%),
+        radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.15), transparent 45%),
+        radial-gradient(circle at 82% 22%, rgba(192, 132, 252, 0.14), transparent 45%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    @keyframes violetGlow {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(139, 92, 246, 0.55), 0 0 36px rgba(99, 102, 241, 0.25);
+      }
+      50% {
+        box-shadow: 0 0 28px rgba(192, 132, 252, 0.85), 0 0 48px rgba(139, 92, 246, 0.42);
+      }
+    }
+
+    @keyframes ringRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes beamSweep {
+      0% { top: -18%; opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { top: 112%; opacity: 0; }
+    }
+
+    /* Floating ST TEAM Bubble */
+    .x5-bubble {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(135deg, #c084fc, #6366f1, #8b5cf6);
+      animation: violetGlow 2.2s ease-in-out infinite;
+      z-index: 300;
+      touch-action: none;
+      user-select: none;
+      will-change: transform;
+      cursor: pointer;
+    }
+
+    .x5-bubble-orbit {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #e879f9, transparent 35%, #818cf8, transparent 75%, #e879f9);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+      pointer-events: none;
+      animation: ringRotate 2.4s linear infinite;
+    }
+
+    .x5-bubble-in {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #241446, #04020a 82%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .x5-logo-svg {
+      width: 92%;
+      height: 92%;
+      display: block;
+    }
+
+    /* Movable X5 Panel */
+    .x5-panel-shell {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: min(320px, calc(100vw - 16px));
+      z-index: 200;
+      user-select: none;
+      will-change: transform;
+    }
+
+    .x5-panel-card {
+      position: relative;
+      background: linear-gradient(175deg, rgba(18, 10, 38, 0.96) 0%, rgba(8, 5, 18, 0.98) 58%, rgba(4, 2, 10, 0.99) 100%);
+      border: 1.5px solid rgba(167, 139, 250, 0.72);
+      border-radius: 20px;
+      padding: 12px;
+      color: #f5f3ff;
+      overflow: hidden;
+      animation: violetGlow 2.4s ease-in-out infinite;
+    }
+
+    .x5-scan-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 18px;
+      background: linear-gradient(
+        180deg,
+        rgba(192, 132, 252, 0) 0%,
+        rgba(167, 139, 250, 0.22) 48%,
+        rgba(233, 213, 255, 0.72) 50%,
+        rgba(167, 139, 250, 0.22) 52%,
+        rgba(192, 132, 252, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 20;
+      animation: beamSweep 2.6s linear infinite;
+    }
+
+    .x5-top-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(25, 14, 52, 0.88);
+      border: 1px solid rgba(167, 139, 250, 0.38);
+      border-radius: 13px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      cursor: grab;
+      touch-action: none;
+      position: relative;
+      z-index: 10;
+    }
+
+    .x5-top-head:active {
+      cursor: grabbing;
+    }
+
+    .x5-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .x5-mini-ring {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .x5-mini-spin {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #e879f9, transparent, #818cf8, transparent, #e879f9);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+      animation: ringRotate 2.2s linear infinite;
+    }
+
+    .x5-mini-core {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #070412;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .x5-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      color: #f5f3ff;
+    }
+
+    .x5-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #d8b4fe;
+      background: rgba(139, 92, 246, 0.2);
+      border: 1px solid rgba(192, 132, 252, 0.65);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .x5-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #c084fc;
+      box-shadow: 0 0 8px #c084fc;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Lock View */
+    .x5-lock {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .x5-lock-ring {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .x5-lock-spin {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #e879f9, transparent 40%, #818cf8, transparent 80%, #e879f9);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+      animation: ringRotate 2s linear infinite;
+    }
+
+    .x5-lock-core {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #241446, #04020a 82%);
+      border: 1px solid rgba(192, 132, 252, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .x5-lock-lbl {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: #d8b4fe;
+    }
+
+    .x5-key-wrap {
+      width: 100%;
+      background: rgba(6, 3, 14, 0.95);
+      border: 1px solid rgba(167, 139, 250, 0.5);
+      border-radius: 12px;
+      padding: 2px 10px;
+    }
+
+    .x5-key-in {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #f5f3ff;
+      padding: 9px 4px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-align: center;
+      outline: none;
+    }
+
+    .x5-btn-pair {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 8px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .x5-btn-primary {
+      border: none;
+      border-radius: 12px;
+      padding: 10px;
+      background: linear-gradient(90deg, #7c3aed, #a855f7, #c084fc);
+      color: #ffffff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.45);
+      cursor: pointer;
+    }
+
+    .x5-btn-sec {
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      border-radius: 12px;
+      padding: 10px;
+      background: rgba(16, 9, 34, 0.92);
+      color: #e9d5ff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .x5-err {
+      color: #fb7185;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-align: center;
+      min-height: 12px;
+    }
+
+    /* Active Signal View */
+    .x5-main {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .x5-period-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .x5-p-box {
+      background: rgba(11, 6, 25, 0.92);
+      border: 1px solid rgba(167, 139, 250, 0.36);
+      border-radius: 13px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .x5-p-lbl {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 7.5px;
+      font-weight: 800;
+      color: #c4b5fd;
+      letter-spacing: 0.7px;
+    }
+
+    .x5-p-val {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      color: #f5f3ff;
+      letter-spacing: 0.8px;
+    }
+
+    .x5-p-val.nxt {
+      color: #e879f9;
+      text-shadow: 0 0 10px rgba(232, 121, 249, 0.65);
+    }
+
+    .x5-signal-hero {
+      background: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.18), rgba(8, 4, 18, 0.96) 75%);
+      border: 1.5px solid rgba(192, 132, 252, 0.48);
+      border-radius: 16px;
+      padding: 11px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .x5-ring-timer {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 3px solid #c084fc;
+      box-shadow: 0 0 16px rgba(192, 132, 252, 0.35), inset 0 0 12px rgba(139, 92, 246, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(5, 2, 12, 0.92);
+    }
+
+    .x5-ring-sec {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      color: #f5f3ff;
+    }
+
+    .x5-ring-sub {
+      font-size: 7.5px;
+      font-weight: 700;
+      color: #d8b4fe;
+    }
+
+    .x5-hero-right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+
+    .x5-hero-caption {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 8px;
+      font-weight: 800;
+      color: #c4b5fd;
+      letter-spacing: 0.9px;
+    }
+
+    .x5-sig-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .x5-num-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    .x5-color-pill {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14.5px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      padding: 5px 12px;
+      border-radius: 11px;
+    }
+
+    .sig-green {
+      color: #4ade80;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1.5px solid #4ade80;
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.42);
+    }
+
+    .sig-red {
+      color: #f87171;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1.5px solid #f87171;
+      box-shadow: 0 0 14px rgba(248, 113, 113, 0.42);
+    }
+
+    .sig-violet {
+      color: #e879f9;
+      background: rgba(192, 132, 252, 0.2);
+      border: 1.5px solid #e879f9;
+      box-shadow: 0 0 14px rgba(232, 121, 249, 0.45);
+    }
+
+    .nb-green {
+      background: radial-gradient(circle at 30% 25%, #86efac, #16a34a 70%, #052e16 100%);
+      border: 1.5px solid #4ade80;
+    }
+
+    .nb-red {
+      background: radial-gradient(circle at 30% 25%, #fca5a5, #dc2626 70%, #450a0a 100%);
+      border: 1.5px solid #f87171;
+    }
+
+    .nb-violet {
+      background: radial-gradient(circle at 30% 25%, #e879f9, #9333ea 70%, #2e1065 100%);
+      border: 1.5px solid #e879f9;
+    }
+
+    .x5-size-strip {
+      background: rgba(11, 6, 25, 0.92);
+      border: 1px solid rgba(167, 139, 250, 0.42);
+      border-radius: 13px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .x5-size-lbl {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #c4b5fd;
+      letter-spacing: 1px;
+    }
+
+    .x5-size-val {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #e879f9;
+      text-shadow: 0 0 12px rgba(232, 121, 249, 0.7);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="x5CosmicCanvas"></canvas>
+  <div class="x5-violet-aura"></div>
+
+  <template id="x5LogoTpl">
+    <svg class="x5-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="x5ViGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f5d0fe" />
+          <stop offset="50%" stop-color="#c084fc" />
+          <stop offset="100%" stop-color="#818cf8" />
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="44" fill="none" stroke="url(#x5ViGrad)" stroke-width="2.2" stroke-dasharray="10 5" />
+      <path d="M34 25 L40 15 L50 22 L60 15 L66 25 Z" fill="#e879f9" />
+      <ellipse cx="50" cy="50" rx="38" ry="17" transform="rotate(-15 50 50)" fill="none" stroke="url(#x5ViGrad)" stroke-width="3.2" />
+      <text x="50" y="56" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="29" font-weight="900" font-style="italic" fill="#ffffff" stroke="url(#x5ViGrad)" stroke-width="1">ST</text>
+      <text x="50" y="75" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="11.5" font-weight="800" letter-spacing="2.2" fill="url(#x5ViGrad)">TEAM</text>
+    </svg>
+  </template>
+
+  <!-- Floating Bubble -->
+  <div class="x5-bubble" id="x5Bubble">
+    <div class="x5-bubble-orbit"></div>
+    <div class="x5-bubble-in" id="x5BubbleLogo"></div>
+  </div>
+
+  <!-- Movable X5 Panel -->
+  <div class="x5-panel-shell" id="x5Panel">
+    <div class="x5-panel-card">
+      <div class="x5-scan-beam"></div>
+
+      <div class="x5-top-head" id="x5DragHead">
+        <div class="x5-brand">
+          <div class="x5-mini-ring">
+            <div class="x5-mini-spin"></div>
+            <div class="x5-mini-core" id="x5HeadLogo"></div>
+          </div>
+          <div class="x5-title">ST-TEAM-X5</div>
+        </div>
+        <span class="x5-live-pill"><span class="x5-dot"></span>X5 COSMIC</span>
+      </div>
+
+      <!-- Lock Gate -->
+      <div id="x5LockView" class="x5-lock">
+        <div class="x5-lock-ring">
+          <div class="x5-lock-spin"></div>
+          <div class="x5-lock-core" id="x5LockLogo"></div>
+        </div>
+
+        <div class="x5-lock-lbl">ENTER ACCESS KEY</div>
+
+        <div class="x5-key-wrap">
+          <input type="password" id="x5PassInput" class="x5-key-in" placeholder="ENTER ACCESS KEY" />
+        </div>
+
+        <div class="x5-btn-pair">
+          <button class="x5-btn-primary" onclick="unlockX5()">UNLOCK</button>
+          <button class="x5-btn-sec" onclick="toggleX5()">HIDE</button>
+        </div>
+
+        <div class="x5-err" id="x5Err"></div>
+      </div>
+
+      <!-- Main Signal View -->
+      <div id="x5MainView" class="x5-main hidden">
+
+        <div class="x5-period-grid">
+          <div class="x5-p-box">
+            <span class="x5-p-lbl">PERIOD ID</span>
+            <span class="x5-p-val" id="x5PeriodNow">1050941</span>
+          </div>
+          <div class="x5-p-box">
+            <span class="x5-p-lbl">NEXT PERIOD</span>
+            <span class="x5-p-val nxt" id="x5PeriodNext">1050942</span>
+          </div>
+        </div>
+
+        <div class="x5-signal-hero">
+          <div class="x5-ring-timer">
+            <div class="x5-ring-sec" id="x5TimerSec">00:30</div>
+            <div class="x5-ring-sub">Time Left</div>
+          </div>
+
+          <div class="x5-hero-right">
+            <span class="x5-hero-caption">CURRENT SIGNAL</span>
+            <div class="x5-sig-row">
+              <div class="x5-num-box nb-violet" id="x5NumBadge">5</div>
+              <div class="x5-color-pill sig-violet" id="x5ColorWord">VIOLET</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="x5-size-strip">
+          <span class="x5-size-lbl">SIZE SIGNAL</span>
+          <span class="x5-size-val" id="x5SizeVal">BIG</span>
+        </div>
+
+        <div class="x5-btn-pair">
+          <button class="x5-btn-primary" onclick="syncNowX5()">AUTO SYNC</button>
+          <button class="x5-btn-sec" onclick="toggleX5()">HIDE</button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const BUILD_CODE = 'ST-TEAM-X5';
+    const PASS_KEY = 'TUSHAR4T7';
+    const CYCLE_SEC = 30;
+    let lastSlot = -1;
+
+    function getWorldSlot() {
+      const nowSec = Math.floor(Date.now() / 1000);
+      const slot = Math.floor(nowSec / CYCLE_SEC);
+      const rem = CYCLE_SEC - (nowSec % CYCLE_SEC);
+      return { slot, rem };
+    }
+
+    function getShortPeriod(slot) {
+      return String(1000000 + (slot % 8999999));
+    }
+
+    function getColorPack(num) {
+      if (num === 0 || num === 5) {
+        return { word: 'VIOLET', wordCls: 'x5-color-pill sig-violet', numCls: 'x5-num-box nb-violet' };
+      }
+      if (num % 2 === 0) {
+        return { word: 'RED', wordCls: 'x5-color-pill sig-red', numCls: 'x5-num-box nb-red' };
+      }
+      return { word: 'GREEN', wordCls: 'x5-color-pill sig-green', numCls: 'x5-num-box nb-green' };
+    }
+
+    function calcX5Signal(slot) {
+      const num = Math.abs((slot * 17 + 5) % 10);
+      const size = num >= 5 ? 'BIG' : 'SMALL';
+      return { num, size };
+    }
+
+    function startCosmicStars() {
+      const canvas = document.getElementById('x5CosmicCanvas');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+      let stars = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      stars = Array.from({ length: 28 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1 + Math.random() * 2,
+        vy: -0.35 - Math.random() * 0.65,
+        alpha: 0.2 + Math.random() * 0.55
+      }));
+
+      setInterval(() => {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < stars.length; i++) {
+          const st = stars[i];
+          st.y += st.vy;
+          if (st.y < -6) {
+            st.y = h + 6;
+            st.x = Math.random() * w;
+          }
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(192, 132, 252, ${st.alpha})`;
+          ctx.fill();
+        }
+      }, 34);
+    }
+
+    function mountLogos() {
+      const tpl = document.getElementById('x5LogoTpl');
+      ['x5BubbleLogo', 'x5HeadLogo', 'x5LockLogo'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.innerHTML = '';
+          el.appendChild(tpl.content.cloneNode(true));
+        }
+      });
+    }
+
+    function toggleX5() {
+      document.getElementById('x5Panel').classList.toggle('hidden');
+    }
+
+    function unlockX5() {
+      const val = document.getElementById('x5PassInput').value.trim();
+      const err = document.getElementById('x5Err');
+      if (val !== PASS_KEY) {
+        err.innerText = 'WRONG ACCESS KEY!';
+        return;
+      }
+      err.innerText = '';
+      localStorage.setItem('st_x5_unlocked', '1');
+      document.getElementById('x5LockView').classList.add('hidden');
+      document.getElementById('x5MainView').classList.remove('hidden');
+      lastSlot = -1;
+      syncX5Engine();
+    }
+
+    function renderX5Slot(slot) {
+      document.getElementById('x5PeriodNow').textContent = getShortPeriod(slot);
+      document.getElementById('x5PeriodNext').textContent = getShortPeriod(slot + 1);
+
+      const d = calcX5Signal(slot);
+      const pack = getColorPack(d.num);
+
+      const nb = document.getElementById('x5NumBadge');
+      nb.textContent = String(d.num);
+      nb.className = pack.numCls;
+
+      const cw = document.getElementById('x5ColorWord');
+      cw.textContent = pack.word;
+      cw.className = pack.wordCls;
+
+      document.getElementById('x5SizeVal').textContent = d.size;
+    }
+
+    function syncX5Engine() {
+      const { slot, rem } = getWorldSlot();
+      const ts = document.getElementById('x5TimerSec');
+      if (ts) {
+        ts.textContent = `00:${String(rem).padStart(2, '0')}`;
+      }
+
+      if (slot !== lastSlot) {
+        lastSlot = slot;
+        renderX5Slot(slot);
+      }
+    }
+
+    function syncNowX5() {
+      lastSlot = -1;
+      syncX5Engine();
+    }
+
+    function attachDrag(el, handle, onTap) {
+      let downFlag = false, movedFlag = false;
+      let sx = 0, sy = 0, x = 0, y = 0, tx = 0, ty = 0;
+      let raf = null;
+
+      function apply() {
+        const maxX = Math.max(6, window.innerWidth - el.offsetWidth - 6);
+        const maxY = Math.max(6, window.innerHeight - el.offsetHeight - 6);
+        x = Math.max(6, Math.min(maxX, tx));
+        y = Math.max(6, Math.min(maxY, ty));
+        el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        raf = null;
+      }
+
+      el.setXY = function(nx, ny) {
+        tx = nx;
+        ty = ny;
+        apply();
+      };
+
+      function onStart(e) {
+        if (e.target.closest('button')) return;
+        const pt = e.touches ? e.touches[0] : e;
+        downFlag = true;
+        movedFlag = false;
+        sx = pt.clientX - x;
+        sy = pt.clientY - y;
+      }
+
+      function onMove(e) {
+        if (!downFlag) return;
+        const pt = e.touches ? e.touches[0] : e;
+        const nx = pt.clientX - sx;
+        const ny = pt.clientY - sy;
+        if (Math.abs(nx - x) > 3 || Math.abs(ny - y) > 3) movedFlag = true;
+        tx = nx;
+        ty = ny;
+        if (!raf) raf = requestAnimationFrame(apply);
+      }
+
+      function onEnd() {
+        if (!downFlag) return;
+        downFlag = false;
+        if (!movedFlag && typeof onTap === 'function') onTap();
+      }
+
+      handle.addEventListener('mousedown', onStart);
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onEnd);
+
+      handle.addEventListener('touchstart', onStart, { passive: true });
+      document.addEventListener('touchmove', onMove, { passive: true });
+      document.addEventListener('touchend', onEnd);
+    }
+
+    (function initX5() {
+      startCosmicStars();
+      mountLogos();
+
+      const bubble = document.getElementById('x5Bubble');
+      const panel = document.getElementById('x5Panel');
+      const head = document.getElementById('x5DragHead');
+
+      attachDrag(bubble, bubble, toggleX5);
+      attachDrag(panel, head, null);
+
+      bubble.setXY(14, 65);
+      panel.setXY(
+        Math.max(8, (window.innerWidth - panel.offsetWidth) / 2),
+        Math.max(8, (window.innerHeight - panel.offsetHeight) / 2)
+      );
+
+      if (localStorage.getItem('st_x5_unlocked') === '1') {
+        document.getElementById('x5LockView').classList.add('hidden');
+        document.getElementById('x5MainView').classList.remove('hidden');
+      }
+
+      syncX5Engine();
+      setInterval(syncX5Engine, 1000);
+    })();
+  </script>
+</body>
+</html>
