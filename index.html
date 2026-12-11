@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ST-TEAM-X5 • MADARA CRIMSON EDITION</title>
+  <title>ST-TEAM-X5 • LIGHTNING EDITION</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -21,248 +21,244 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #060103;
-      color: #fff1f2;
+      background: #04070e;
+      color: #f8fafc;
     }
 
-    /* Madara Crimson + Blood Red + Dark Black Background */
-    .madara-bg-layer {
+    #x5BgCanvas {
       position: fixed;
       inset: 0;
-      background:
-        radial-gradient(circle at 50% 38%, rgba(220, 38, 38, 0.34), rgba(127, 29, 29, 0.14) 38%, rgba(6, 1, 3, 0.96) 76%),
-        linear-gradient(180deg, #160205 0%, #070103 55%, #030001 100%);
+      width: 100%;
+      height: 100%;
       z-index: 1;
       pointer-events: none;
     }
 
-    @keyframes rinneganSpin {
-      0% { transform: translate(-50%, -50%) rotate(0deg); }
-      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    @keyframes bgPulseBeat {
+      0%, 100% {
+        opacity: 0.55;
+        transform: scale(1);
+      }
+      35% {
+        opacity: 1;
+        transform: scale(1.025);
+      }
+      70% {
+        opacity: 0.68;
+        transform: scale(0.995);
+      }
     }
 
-    @keyframes crimsonGlow {
+    .x5-bg-grid {
+      position: fixed;
+      inset: -10%;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.22), transparent 52%),
+        radial-gradient(circle at 22% 78%, rgba(168, 85, 247, 0.18), transparent 46%),
+        radial-gradient(circle at 82% 22%, rgba(34, 211, 238, 0.16), transparent 46%),
+        linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px, 26px 26px;
+      z-index: 2;
+      pointer-events: none;
+      animation: bgPulseBeat 1.5s ease-in-out infinite;
+    }
+
+    @keyframes neonFrameGlow {
       0%, 100% {
-        box-shadow: 0 0 20px rgba(239, 68, 68, 0.55), 0 0 42px rgba(185, 28, 28, 0.32);
+        box-shadow: 0 0 18px rgba(56, 189, 248, 0.5), 0 0 34px rgba(168, 85, 247, 0.28);
       }
       50% {
-        box-shadow: 0 0 32px rgba(248, 113, 113, 0.88), 0 0 58px rgba(220, 38, 38, 0.5);
+        box-shadow: 0 0 28px rgba(125, 211, 252, 0.85), 0 0 48px rgba(192, 132, 252, 0.42);
       }
     }
 
-    @keyframes ballPopPop {
+    @keyframes scanSweep {
+      0% { top: -20%; opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { top: 115%; opacity: 0; }
+    }
+
+    @keyframes orbitSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Gentle Soft Pop for Next Round Ball */
+    @keyframes gentleBallPop {
       0%, 100% {
-        transform: scale(1) translateY(0);
-        box-shadow: 0 0 12px rgba(255, 255, 255, 0.7), 0 0 24px rgba(239, 68, 68, 0.9);
-      }
-      25% {
-        transform: scale(1.25) translateY(-4px);
-        box-shadow: 0 0 20px #ffffff, 0 0 34px #f87171;
+        transform: scale(1);
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.55), 0 0 18px rgba(56, 189, 248, 0.65);
       }
       50% {
-        transform: scale(0.96) translateY(1px);
-      }
-      75% {
-        transform: scale(1.22) translateY(-3px);
-        box-shadow: 0 0 18px #ffffff, 0 0 30px #ef4444;
+        transform: scale(1.1);
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.85), 0 0 24px rgba(192, 132, 252, 0.8);
       }
     }
 
-    /* Spinning Ring Behind Madara Behind Panel */
-    .madara-backdrop-stage {
+    /* Sky Lightning Strike Overlay */
+    .x5-lightning-strike {
+      position: fixed;
+      top: -8%;
+      left: 50%;
+      width: 140px;
+      height: 115vh;
+      transform: translateX(-50%) scaleY(0.2);
+      opacity: 0;
+      z-index: 380;
+      pointer-events: none;
+      transition: transform 0.16s ease-out, opacity 0.18s ease-out;
+      filter: drop-shadow(0 0 18px #38bdf8) drop-shadow(0 0 36px #e879f9) drop-shadow(0 0 54px #ffffff);
+    }
+
+    .x5-lightning-strike.bolt-hit {
+      opacity: 1;
+      transform: translateX(-50%) scaleY(1);
+    }
+
+    .x5-sky-flash {
       position: fixed;
       inset: 0;
+      background: radial-gradient(circle at 50% 20%, rgba(186, 230, 253, 0.35), rgba(56, 189, 248, 0.14) 50%, transparent 80%);
+      opacity: 0;
+      z-index: 350;
+      pointer-events: none;
+      transition: opacity 0.18s ease-out;
+    }
+
+    .x5-sky-flash.flash-on {
+      opacity: 1;
+    }
+
+    /* Floating Bubble (X3 Style) */
+    .x5-bubble {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #ffffff, #38bdf8, #c084fc, #22d3ee);
+      animation: neonFrameGlow 2.2s ease-in-out infinite;
+      z-index: 300;
+      touch-action: none;
+      user-select: none;
+      will-change: transform;
+      cursor: pointer;
+    }
+
+    .x5-around-light {
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        rgba(255, 255, 255, 0.95),
+        rgba(148, 163, 184, 0.12),
+        rgba(56, 189, 248, 0.9),
+        rgba(192, 132, 252, 0.2),
+        rgba(255, 255, 255, 0.95)
+      );
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+      pointer-events: none;
+      animation: orbitSpin 2.4s linear infinite;
+    }
+
+    .x5-bubble-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #1e293b, #060911 82%);
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 2;
       pointer-events: none;
       overflow: hidden;
     }
 
-    .madara-ring-spinner {
+    .x5-logo-svg {
+      width: 92%;
+      height: 92%;
+      display: block;
+    }
+
+    /* Movable Panel (X3 Frame & Corner Accents + Dark Lighting) */
+    .x5-panel {
       position: fixed;
-      left: 50%;
-      top: 48%;
-      width: 340px;
-      height: 340px;
-      border-radius: 50%;
-      border: 3px dashed rgba(248, 113, 113, 0.55);
-      box-shadow: 0 0 35px rgba(220, 38, 38, 0.45), inset 0 0 25px rgba(220, 38, 38, 0.3);
-      animation: rinneganSpin 11s linear infinite;
-      pointer-events: none;
-    }
-
-    .madara-ring-spinner::before {
-      content: '';
-      position: absolute;
-      inset: 16px;
-      border-radius: 50%;
-      border: 2px solid rgba(239, 68, 68, 0.45);
-    }
-
-    .madara-bg-silhouette {
-      position: fixed;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -48%);
-      width: 310px;
-      height: 390px;
-      opacity: 0.32;
-      pointer-events: none;
-      filter: drop-shadow(0 0 28px rgba(220, 38, 38, 0.75));
-    }
-
-    /* Vertical Top-to-Bottom Cut Line */
-    .madara-vertical-cut {
-      position: fixed;
-      top: -10%;
-      bottom: -10%;
-      left: 50%;
-      width: 6px;
-      background: linear-gradient(180deg, transparent, #ffffff, #f87171, #dc2626, #ffffff, transparent);
-      box-shadow: 0 0 24px #ffffff, 0 0 46px #ef4444, 0 0 68px #dc2626;
-      transform: translateX(-50%) scaleY(0);
-      opacity: 0;
-      z-index: 360;
-      pointer-events: none;
-      transition: transform 0.2s ease-out, opacity 0.24s ease-out;
-    }
-
-    .madara-vertical-cut.active {
-      opacity: 1;
-      transform: translateX(-50%) scaleY(1.15);
-    }
-
-    /* Madara Slash Character Coming In for Top-to-Bottom Cut */
-    .madara-slasher {
-      position: fixed;
-      left: 50%;
-      top: 50%;
-      width: 220px;
-      height: 240px;
-      transform: translate(-50%, -145%) scale(0.92);
-      opacity: 0;
-      z-index: 380;
-      pointer-events: none;
-      transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
-      filter: drop-shadow(0 0 24px rgba(239, 68, 68, 0.92)) drop-shadow(0 0 42px rgba(153, 27, 27, 0.8));
-    }
-
-    .madara-slasher.cut-now {
-      opacity: 1;
-      transform: translate(-50%, -46%) scale(1.08);
-    }
-
-    /* Sharp ST Logo Mark */
-    .sharp-st-mark {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, #450a0a, #090103 85%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      line-height: 1;
-      border: 1px solid rgba(248, 113, 113, 0.65);
-      pointer-events: none;
-    }
-
-    .sharp-st-mark .st-glyph {
-      font-style: italic;
-      font-size: 1.05em;
-      color: #ffffff;
-      text-shadow: 0 0 10px #ef4444, 0 0 18px #dc2626;
-      letter-spacing: -0.5px;
-    }
-
-    .sharp-st-mark .st-subtag {
-      font-size: 0.32em;
-      letter-spacing: 1.8px;
-      color: #fca5a5;
-      margin-top: 2px;
-    }
-
-    /* Floating ST Bubble */
-    .x5-bubble {
-      position: fixed;
-      left: 14px;
-      top: 64px;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      padding: 2.5px;
-      background: linear-gradient(135deg, #f87171, #dc2626, #7f1d1d);
-      animation: crimsonGlow 2.2s ease-in-out infinite;
-      z-index: 300;
-      touch-action: none;
-      user-select: none;
-      cursor: pointer;
-      font-size: 20px;
-    }
-
-    /* Movable Panel with Left/Right Split Halves */
-    .x5-panel-wrap {
-      position: fixed;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: min(344px, calc(100vw - 12px));
-      max-height: calc(100vh - 12px);
+      left: 0;
+      top: 0;
+      width: min(334px, calc(100vw - 14px));
+      max-height: calc(100vh - 14px);
       overflow-y: auto;
+      border-radius: 18px;
+      padding: 2.5px;
+      background: linear-gradient(150deg, #f8fafc, #38bdf8, #818cf8, #c084fc);
+      animation: neonFrameGlow 2.5s ease-in-out infinite;
       z-index: 200;
       user-select: none;
+      will-change: transform;
       scrollbar-width: none;
     }
 
-    .x5-panel-wrap::-webkit-scrollbar {
+    .x5-panel::-webkit-scrollbar {
       display: none;
     }
 
-    .x5-panel-card {
-      background: linear-gradient(175deg, rgba(28, 4, 8, 0.96) 0%, rgba(12, 2, 5, 0.98) 58%, rgba(5, 1, 2, 0.99) 100%);
-      border: 1.5px solid rgba(248, 113, 113, 0.72);
-      border-radius: 22px;
+    .x5-panel-body {
+      position: relative;
+      background: linear-gradient(165deg, #131b2e 0%, #0b101d 55%, #060911 100%);
+      border-radius: 16px;
       padding: 10px;
-      animation: crimsonGlow 2.4s ease-in-out infinite;
+      color: #f8fafc;
+      overflow: hidden;
     }
 
-    .x5-split-sides {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+    .x5-long-scan {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: linear-gradient(
+        180deg,
+        rgba(125, 211, 252, 0) 0%,
+        rgba(56, 189, 248, 0.22) 48%,
+        rgba(224, 242, 254, 0.72) 50%,
+        rgba(56, 189, 248, 0.22) 52%,
+        rgba(125, 211, 252, 0) 100%
+      );
+      box-shadow: 0 0 14px rgba(125, 211, 252, 0.55);
+      pointer-events: none;
+      z-index: 25;
+      animation: scanSweep 2.6s linear infinite;
     }
 
-    .x5-panel-wrap.splitting .split-left-part {
-      transform: translate3d(-18px, 0, 0) rotate(-2.2deg);
-      filter: drop-shadow(0 0 18px rgba(239, 68, 68, 0.9));
+    .x5-corner {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: rgba(125, 211, 252, 0.78);
+      pointer-events: none;
+      z-index: 5;
     }
+    .x5-tl { top: 6px; left: 6px; border-top: 2px solid; border-left: 2px solid; border-top-left-radius: 4px; }
+    .x5-tr { top: 6px; right: 6px; border-top: 2px solid; border-right: 2px solid; border-top-right-radius: 4px; }
+    .x5-bl { bottom: 6px; left: 6px; border-bottom: 2px solid; border-left: 2px solid; border-bottom-left-radius: 4px; }
+    .x5-br { bottom: 6px; right: 6px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 4px; }
 
-    .x5-panel-wrap.splitting .split-right-part {
-      transform: translate3d(18px, 0, 0) rotate(2.2deg);
-      filter: drop-shadow(0 0 18px rgba(248, 113, 113, 0.9));
-    }
-
-    .split-left-part, .split-right-part {
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
-    }
-
-    /* Header */
     .x5-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      background: rgba(36, 5, 10, 0.92);
-      border: 1px solid rgba(248, 113, 113, 0.45);
-      border-radius: 13px;
-      padding: 6px 10px;
+      gap: 6px;
+      padding: 2px 2px 7px;
       cursor: grab;
       touch-action: none;
+      position: relative;
+      z-index: 10;
     }
 
     .x5-head:active {
@@ -272,78 +268,118 @@
     .x5-brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       pointer-events: none;
     }
 
-    .x5-mini-ring {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      padding: 2px;
-      background: linear-gradient(135deg, #f87171, #dc2626);
-      font-size: 9px;
+    .x5-mini-holder {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
+    }
+
+    .x5-mini-orbit {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #ffffff, transparent, #38bdf8, transparent, #c084fc, transparent, #ffffff);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.2px), #000 calc(100% - 1.2px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2.2px), #000 calc(100% - 1.2px));
+      animation: orbitSpin 2.5s linear infinite;
+    }
+
+    .x5-mini-core {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #080c16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .x5-title {
       font-family: 'Orbitron', sans-serif;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 900;
-      letter-spacing: 0.7px;
-      color: #ffffff;
-      text-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
+      letter-spacing: 0.5px;
+      color: #f8fafc;
+      text-shadow: 0 0 10px rgba(125, 211, 252, 0.7);
     }
 
-    .x5-badge {
+    .x5-live-pill {
       font-family: 'Orbitron', sans-serif;
       font-size: 8px;
       font-weight: 900;
-      color: #fecaca;
-      background: rgba(220, 38, 38, 0.22);
-      border: 1px solid rgba(248, 113, 113, 0.65);
-      padding: 3px 8px;
-      border-radius: 999px;
+      color: #7dd3fc;
+      background: rgba(14, 165, 233, 0.18);
+      border: 1px solid rgba(125, 211, 252, 0.65);
+      padding: 2px 8px;
+      border-radius: 6px;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* Lock Gate */
+    /* Lock View */
     .x5-lock {
-      background: radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.24), rgba(9, 2, 4, 0.98) 78%);
-      border: 1px solid rgba(248, 113, 113, 0.5);
-      border-radius: 16px;
-      padding: 14px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      position: relative;
+      z-index: 10;
     }
 
-    .x5-lock-ring {
-      width: 68px;
-      height: 68px;
+    .x5-radar-box {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .x5-radar-spin {
+      position: absolute;
+      inset: 0;
       border-radius: 50%;
-      padding: 2.5px;
-      background: linear-gradient(135deg, #f87171, #dc2626, #7f1d1d);
-      font-size: 20px;
+      background: conic-gradient(from 0deg, #ffffff, transparent 45%, #38bdf8, transparent 85%, #ffffff);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+      animation: orbitSpin 2.6s linear infinite;
     }
 
-    .x5-lock-lbl {
+    .x5-radar-hub {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #1e293b, #060911 82%);
+      border: 1px solid rgba(248, 250, 252, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .x5-sec-txt {
       font-family: 'Orbitron', sans-serif;
-      font-size: 11px;
+      font-size: 9.5px;
       font-weight: 900;
-      letter-spacing: 1px;
-      color: #ffffff;
+      letter-spacing: 1.3px;
+      color: #f8fafc;
     }
 
     .x5-key-box {
       width: 100%;
-      background: rgba(8, 1, 3, 0.96);
-      border: 1.5px solid rgba(248, 113, 113, 0.65);
-      border-radius: 12px;
+      background: #080c14;
+      border: 1.5px solid rgba(125, 211, 252, 0.55);
+      border-radius: 10px;
       padding: 2px 10px;
     }
 
@@ -351,12 +387,11 @@
       width: 100%;
       border: none;
       background: transparent;
-      color: #ffffff;
-      padding: 10px 4px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 12px;
+      color: #f8fafc;
+      padding: 8px 4px;
+      font-size: 11.5px;
       font-weight: 800;
-      letter-spacing: 1.4px;
+      letter-spacing: 1px;
       text-align: center;
       outline: none;
     }
@@ -364,30 +399,30 @@
     .x5-btn-pair {
       width: 100%;
       display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
+      grid-template-columns: 1.25fr 0.75fr;
       gap: 7px;
     }
 
-    .x5-btn-red {
+    .x5-btn-neon {
       border: none;
-      border-radius: 11px;
+      border-radius: 10px;
       padding: 9px;
-      background: linear-gradient(90deg, #991b1b, #dc2626, #ef4444);
-      color: #ffffff;
+      background: linear-gradient(90deg, #38bdf8, #e0f2fe, #c084fc);
+      color: #060911;
       font-family: 'Orbitron', sans-serif;
       font-size: 9.5px;
       font-weight: 900;
       letter-spacing: 0.6px;
-      box-shadow: 0 0 16px rgba(239, 68, 68, 0.55);
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.55);
       cursor: pointer;
     }
 
     .x5-btn-dark {
-      border: 1px solid rgba(248, 113, 113, 0.4);
-      border-radius: 11px;
+      border-radius: 10px;
       padding: 9px;
-      background: rgba(16, 3, 6, 0.95);
-      color: #fecaca;
+      background: linear-gradient(180deg, #1e293b 0%, #0d1320 100%);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      color: #e2e8f0;
       font-family: 'Orbitron', sans-serif;
       font-size: 8.5px;
       font-weight: 800;
@@ -395,24 +430,34 @@
     }
 
     .x5-err {
-      color: #fda4af;
+      color: #f87171;
       font-size: 9.5px;
       font-weight: 800;
       text-align: center;
       min-height: 12px;
     }
 
-    /* Period & Timer & Big-Small in Crimson Combination */
-    .x5-period-box {
-      background: linear-gradient(90deg, rgba(54, 6, 12, 0.95), rgba(22, 3, 7, 0.96));
-      border: 1.5px solid rgba(248, 113, 113, 0.65);
-      border-radius: 14px;
-      padding: 8px 11px;
+    /* Main Signal Content */
+    .x5-main-box {
+      position: relative;
+      z-index: 10;
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    /* Big Glowing Period ID */
+    .x5-period-card {
+      width: 100%;
+      background: linear-gradient(90deg, rgba(15, 28, 52, 0.95), rgba(26, 16, 48, 0.95));
+      border: 1px solid rgba(125, 211, 252, 0.5);
+      border-radius: 11px;
+      padding: 7px 10px;
+      display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
-      box-shadow: 0 0 16px rgba(220, 38, 38, 0.3);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
     }
 
     .x5-p-col {
@@ -425,110 +470,112 @@
       font-family: 'Orbitron', sans-serif;
       font-size: 7.5px;
       font-weight: 800;
-      color: #fca5a5;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.8px;
+      color: #7dd3fc;
     }
 
-    .x5-p-big {
+    .x5-p-now {
       font-family: 'Orbitron', sans-serif;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 900;
-      color: #ffffff;
       letter-spacing: 1px;
-      text-shadow: 0 0 14px #ef4444, 0 0 24px rgba(248, 113, 113, 0.75);
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(125, 211, 252, 0.8);
     }
 
-    .x5-p-nxt-wrap {
+    .x5-p-next-col {
       text-align: right;
     }
 
-    .x5-p-nxt {
+    .x5-p-next {
       font-family: 'Orbitron', sans-serif;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 900;
-      color: #f87171;
-      text-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
+      letter-spacing: 0.8px;
+      color: #e879f9;
+      text-shadow: 0 0 10px rgba(232, 121, 249, 0.75);
     }
 
-    .x5-hero-grid {
+    /* Big 30s Timer + Big BIG/SMALL Zone */
+    .x5-hero-row {
       display: grid;
-      grid-template-columns: 108px 1fr;
+      grid-template-columns: 104px 1fr;
       gap: 7px;
     }
 
-    .x5-timer-box {
-      background: radial-gradient(circle at 50% 35%, rgba(239, 68, 68, 0.24), rgba(10, 2, 4, 0.98) 80%);
-      border: 1.5px solid rgba(248, 113, 113, 0.75);
-      border-radius: 14px;
-      padding: 8px 6px;
+    .x5-timer-card {
+      background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.22), rgba(7, 12, 22, 0.98) 82%);
+      border: 1.5px solid rgba(125, 211, 252, 0.65);
+      border-radius: 11px;
+      padding: 7px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 18px rgba(239, 68, 68, 0.35), inset 0 0 12px rgba(220, 38, 38, 0.24);
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.28);
     }
 
-    .x5-timer-num {
+    .x5-timer-val {
       font-family: 'Orbitron', sans-serif;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 900;
       color: #ffffff;
-      text-shadow: 0 0 14px #f87171, 0 0 26px rgba(220, 38, 38, 0.85);
+      text-shadow: 0 0 12px #38bdf8;
     }
 
-    .x5-timer-sub {
+    .x5-timer-cap {
       font-family: 'Orbitron', sans-serif;
       font-size: 7px;
       font-weight: 800;
-      color: #fecaca;
+      color: #bae6fd;
       letter-spacing: 0.9px;
       margin-top: 2px;
     }
 
-    .x5-bs-box {
-      background: radial-gradient(circle at 70% 30%, rgba(185, 28, 28, 0.3), rgba(12, 2, 5, 0.98) 80%);
-      border: 1.5px solid rgba(248, 113, 113, 0.75);
-      border-radius: 14px;
-      padding: 8px 10px;
+    .x5-size-card {
+      background: linear-gradient(135deg, rgba(24, 34, 58, 0.96), rgba(12, 16, 28, 0.98));
+      border: 1.5px solid rgba(192, 132, 252, 0.65);
+      border-radius: 11px;
+      padding: 7px 10px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: flex-end;
-      gap: 3px;
-      box-shadow: 0 0 18px rgba(220, 38, 38, 0.32);
+      gap: 2px;
+      box-shadow: 0 0 16px rgba(192, 132, 252, 0.26);
     }
 
-    .x5-bs-cap {
+    .x5-size-cap {
       font-family: 'Orbitron', sans-serif;
       font-size: 7.5px;
       font-weight: 800;
-      color: #fca5a5;
       letter-spacing: 1px;
+      color: #d8b4fe;
     }
 
-    .x5-bs-huge {
+    .x5-size-big {
       font-family: 'Orbitron', sans-serif;
-      font-size: 23px;
+      font-size: 20px;
       font-weight: 900;
       letter-spacing: 2px;
       color: #ffffff;
-      text-shadow: 0 0 16px #ef4444, 0 0 28px #b91c1c;
+      text-shadow: 0 0 14px #38bdf8, 0 0 24px #c084fc;
     }
 
-    .x5-color-mini {
+    .x5-col-pill {
       font-family: 'Orbitron', sans-serif;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 900;
-      letter-spacing: 0.8px;
       padding: 2px 8px;
-      border-radius: 7px;
+      border-radius: 6px;
+      letter-spacing: 0.7px;
     }
 
-    .cm-g { color: #86efac; background: rgba(22, 163, 74, 0.25); border: 1px solid #4ade80; }
-    .cm-r { color: #fca5a5; background: rgba(220, 38, 38, 0.32); border: 1px solid #f87171; }
-    .cm-v { color: #f5d0fe; background: rgba(147, 51, 234, 0.3); border: 1px solid #e879f9; }
+    .cp-g { color: #4ade80; background: rgba(20, 83, 45, 0.45); border: 1px solid #4ade80; }
+    .cp-r { color: #f87171; background: rgba(127, 29, 29, 0.45); border: 1px solid #f87171; }
+    .cp-v { color: #e879f9; background: rgba(88, 28, 135, 0.45); border: 1px solid #c084fc; }
 
-    /* Authentic 0-9 Balls Matching Reference Image */
+    /* Shiny Dual-Color 0-9 Balls Matching Reference */
     .x5-ball {
       position: relative;
       border-radius: 50%;
@@ -538,260 +585,250 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
       box-shadow:
-        inset 0 3px 6px rgba(255, 255, 255, 0.48),
-        inset 0 -4px 7px rgba(0, 0, 0, 0.6),
-        0 3px 9px rgba(0, 0, 0, 0.75);
+        inset 0 3px 6px rgba(255, 255, 255, 0.45),
+        inset 0 -4px 7px rgba(0, 0, 0, 0.58),
+        0 3px 8px rgba(0, 0, 0, 0.7);
       flex-shrink: 0;
     }
 
-    .ball-lg { width: 35px; height: 35px; font-size: 14px; }
-    .ball-sm { width: 24px; height: 24px; font-size: 10px; }
+    .ball-lg { width: 34px; height: 34px; font-size: 13.5px; }
+    .ball-sm { width: 23px; height: 23px; font-size: 9.5px; }
 
     .ball-red {
       background: radial-gradient(circle at 32% 24%, #fca5a5 0%, #ef4444 45%, #991b1b 100%);
-      border: 1.5px solid rgba(254, 202, 202, 0.78);
+      border: 1.5px solid rgba(254, 202, 202, 0.75);
     }
 
     .ball-green {
       background: radial-gradient(circle at 32% 24%, #86efac 0%, #22c55e 45%, #14532d 100%);
-      border: 1.5px solid rgba(187, 247, 208, 0.78);
+      border: 1.5px solid rgba(187, 247, 208, 0.75);
     }
 
     .ball-0 {
       background:
         linear-gradient(135deg, rgba(239, 68, 68, 0.94) 48%, rgba(168, 85, 247, 0.94) 52%),
         radial-gradient(circle at 32% 24%, #f5d0fe, #7e22ce 95%);
-      border: 1.5px solid rgba(232, 121, 249, 0.9);
+      border: 1.5px solid rgba(232, 121, 249, 0.88);
     }
 
     .ball-5 {
       background:
         linear-gradient(135deg, rgba(34, 197, 94, 0.94) 48%, rgba(168, 85, 247, 0.94) 52%),
         radial-gradient(circle at 32% 24%, #f5d0fe, #7e22ce 95%);
-      border: 1.5px solid rgba(232, 121, 249, 0.9);
+      border: 1.5px solid rgba(232, 121, 249, 0.88);
     }
 
-    .x5-balls-strip {
-      background: rgba(14, 2, 6, 0.95);
-      border: 1.5px solid rgba(248, 113, 113, 0.45);
-      border-radius: 14px;
-      padding: 8px 7px;
+    .x5-balls-grid {
+      background: rgba(8, 12, 22, 0.94);
+      border: 1px solid rgba(125, 211, 252, 0.42);
+      border-radius: 11px;
+      padding: 7px 6px;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 7px;
+      gap: 6px;
       justify-items: center;
     }
 
-    /* Next Round Ball Doing "Pop Pop" Animation */
-    .x5-ball.next-pop-ball {
-      animation: ballPopPop 0.95s ease-in-out infinite;
+    /* Gentle Pop on Next Round Ball */
+    .x5-ball.gentle-pop {
+      animation: gentleBallPop 1.25s ease-in-out infinite;
       border-color: #ffffff;
-      z-index: 6;
+      z-index: 5;
     }
 
-    .x5-hist-panel {
-      background: rgba(14, 2, 6, 0.96);
-      border: 1.5px solid rgba(248, 113, 113, 0.52);
-      border-radius: 14px;
-      padding: 7px 8px;
+    /* Upgraded Illuminated History with Matching Balls */
+    .x5-hist-box {
+      background: linear-gradient(180deg, rgba(13, 20, 36, 0.95), rgba(7, 11, 20, 0.98));
+      border: 1px solid rgba(192, 132, 252, 0.48);
+      border-radius: 11px;
+      padding: 6px 8px;
+      box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.14);
     }
 
-    .x5-hist-hdr {
+    .x5-hist-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-family: 'Orbitron', sans-serif;
       font-size: 7.5px;
       font-weight: 900;
-      color: #fca5a5;
+      color: #7dd3fc;
       letter-spacing: 0.9px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
-    .x5-hist-rows {
+    .x5-hist-list {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
-    .x5-h-row {
+    .x5-hist-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      background: rgba(34, 5, 10, 0.88);
-      border: 1px solid rgba(248, 113, 113, 0.24);
-      border-radius: 10px;
+      background: rgba(19, 28, 48, 0.85);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.12);
+      border-radius: 8px;
       padding: 4px 8px;
       font-family: 'Orbitron', sans-serif;
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 800;
-      color: #fff1f2;
+      color: #f8fafc;
     }
 
-    .x5-h-right {
+    .x5-hist-meta {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
-    .x5-h-bs {
-      color: #fca5a5;
-      font-size: 8.5px;
+    .x5-hist-size {
+      color: #e879f9;
+      font-size: 8px;
+      text-shadow: 0 0 8px rgba(232, 121, 249, 0.5);
     }
   </style>
 </head>
 <body>
 
-  <div class="madara-bg-layer"></div>
+  <canvas id="x5BgCanvas"></canvas>
+  <div class="x5-bg-grid"></div>
+  <div class="x5-sky-flash" id="x5SkyFlash"></div>
 
-  <!-- Spinning Ring + Madara Backdrop Behind Panel -->
-  <div class="madara-backdrop-stage">
-    <div class="madara-ring-spinner"></div>
-    <svg class="madara-bg-silhouette" viewBox="0 0 260 320" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="130" cy="120" r="102" fill="none" stroke="#ef4444" stroke-width="4" opacity="0.55" />
-      <circle cx="130" cy="120" r="68" fill="none" stroke="#dc2626" stroke-width="3" opacity="0.5" />
-      <!-- Madara Spiky Hair & Armor Silhouette -->
-      <path d="M80 120 L55 95 L92 100 L78 68 L112 88 L128 52 L145 88 L180 68 L165 102 L202 96 L175 122 L195 165 L155 150 L130 175 L105 150 L65 165 Z" fill="#450a0a" stroke="#ef4444" stroke-width="2" />
-      <path d="M88 152 L172 152 L196 295 L64 295 Z" fill="#2a0407" stroke="#dc2626" stroke-width="2" />
-    </svg>
-  </div>
-
-  <!-- Top-to-Bottom Vertical Split Slash Line -->
-  <div class="madara-vertical-cut" id="madaraVerticalCut"></div>
-
-  <!-- Madara Character Cutting Panel Top-to-Bottom -->
-  <div class="madara-slasher" id="madaraSlasher">
-    <svg viewBox="0 0 220 240" width="220" height="240" xmlns="http://www.w3.org/2000/svg">
+  <!-- Sky Lightning Bolt Strike -->
+  <div class="x5-lightning-strike" id="x5LightningBolt">
+    <svg viewBox="0 0 140 520" width="140" height="100%" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="madaraRedAura" x1="0%" y1="0%" x2="0%" y2="100%">
+        <linearGradient id="boltGrad" x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="45%" stop-color="#f87171" />
-          <stop offset="100%" stop-color="#991b1b" />
+          <stop offset="45%" stop-color="#7dd3fc" />
+          <stop offset="85%" stop-color="#e879f9" />
+          <stop offset="100%" stop-color="#ffffff" />
         </linearGradient>
       </defs>
-      <!-- Spinning Ring Behind Madara -->
-      <circle cx="110" cy="95" r="66" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="12 6" />
-      <!-- Spiky Dark/Crimson Hair -->
-      <path d="M68 88 L46 66 L78 72 L66 44 L98 62 L110 32 L124 62 L154 44 L142 74 L174 68 L150 90 Z" fill="#180205" stroke="#f87171" stroke-width="2" />
-      <!-- Face & Sharingan/Rinnegan Eyes -->
-      <ellipse cx="110" cy="96" rx="22" ry="26" fill="#290509" stroke="#f87171" stroke-width="2" />
-      <circle cx="101" cy="96" r="4" fill="#ef4444" />
-      <circle cx="119" cy="96" r="4" fill="#ef4444" />
-      <!-- Madara Armor -->
-      <path d="M80 120 L140 120 L158 205 L62 205 Z" fill="#1f0307" stroke="#ef4444" stroke-width="2" />
-      <!-- Vertical Cutting Blade / Gunbai Slash From Top to Bottom -->
-      <line x1="110" y1="8" x2="110" y2="232" stroke="url(#madaraRedAura)" stroke-width="8" stroke-linecap="round" />
+      <polygon points="72,0 32,165 68,165 24,335 66,335 44,520 118,285 76,285 116,130 78,130" fill="url(#boltGrad)" />
     </svg>
   </div>
 
-  <!-- Floating Bubble -->
-  <div class="x5-bubble" id="x5Bubble" onclick="toggleX5()">
-    <div class="sharp-st-mark">
-      <span class="st-glyph">ST</span>
-      <span class="st-subtag">X5</span>
-    </div>
+  <template id="x5LogoTpl">
+    <svg class="x5-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="x5NeonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="50%" stop-color="#7dd3fc" />
+          <stop offset="100%" stop-color="#e879f9" />
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="44" fill="none" stroke="url(#x5NeonGrad)" stroke-width="2.2" stroke-dasharray="10 5" />
+      <path d="M34 25 L40 15 L50 22 L60 15 L66 25 Z" fill="#7dd3fc" />
+      <ellipse cx="50" cy="50" rx="38" ry="17" transform="rotate(-15 50 50)" fill="none" stroke="url(#x5NeonGrad)" stroke-width="3.2" />
+      <text x="50" y="56" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="29" font-weight="900" font-style="italic" fill="#ffffff" stroke="url(#x5NeonGrad)" stroke-width="1">ST</text>
+      <text x="50" y="75" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="11.5" font-weight="800" letter-spacing="2.2" fill="url(#x5NeonGrad)">TEAM</text>
+    </svg>
+  </template>
+
+  <div class="x5-bubble" id="x5Bubble">
+    <div class="x5-around-light"></div>
+    <div class="x5-bubble-inner" id="x5BubbleLogo"></div>
   </div>
 
-  <!-- Main Panel -->
-  <div class="x5-panel-wrap" id="x5PanelWrap">
-    <div class="x5-panel-card">
-      <div class="x5-split-sides">
+  <div class="x5-panel" id="x5Panel">
+    <div class="x5-panel-body">
+      <div class="x5-long-scan"></div>
 
-        <!-- Left / Top Group -->
-        <div class="split-left-part">
-          <div class="x5-head" id="x5DragHead">
-            <div class="x5-brand">
-              <div class="x5-mini-ring">
-                <div class="sharp-st-mark">
-                  <span class="st-glyph">ST</span>
-                  <span class="st-subtag">X5</span>
-                </div>
-              </div>
-              <div class="x5-title">ST-TEAM-X5</div>
-            </div>
-            <span class="x5-badge">MADARA</span>
+      <span class="x5-corner x5-tl"></span>
+      <span class="x5-corner x5-tr"></span>
+      <span class="x5-corner x5-bl"></span>
+      <span class="x5-corner x5-br"></span>
+
+      <div class="x5-head" id="x5DragHead">
+        <div class="x5-brand">
+          <div class="x5-mini-holder">
+            <div class="x5-mini-orbit"></div>
+            <div class="x5-mini-core" id="x5HeadLogo"></div>
           </div>
-
-          <!-- Lock Screen -->
-          <div id="x5LockBox" class="x5-lock" style="margin-top: 7px;">
-            <div class="x5-lock-ring">
-              <div class="sharp-st-mark">
-                <span class="st-glyph">ST</span>
-                <span class="st-subtag">X5</span>
-              </div>
-            </div>
-            <div class="x5-lock-lbl">ENTER ACCESS KEY</div>
-            <div class="x5-key-box">
-              <input type="password" id="x5PassInput" class="x5-key-in" placeholder="•••• ACCESS KEY ••••" />
-            </div>
-            <div class="x5-btn-pair">
-              <button class="x5-btn-red" onclick="unlockX5()">UNLOCK X5</button>
-              <button class="x5-btn-dark" onclick="toggleX5()">HIDE</button>
-            </div>
-            <div class="x5-err" id="x5Err"></div>
-          </div>
-
-          <!-- Active Top Section -->
-          <div id="x5TopSec" class="hidden" style="display:flex; flex-direction:column; gap:7px; margin-top:7px;">
-            <div class="x5-period-box">
-              <div class="x5-p-col">
-                <span class="x5-p-lbl">PERIOD ID</span>
-                <span class="x5-p-big" id="x5PeriodNow">1050941</span>
-              </div>
-              <div class="x5-p-col x5-p-nxt-wrap">
-                <span class="x5-p-lbl">NEXT PERIOD</span>
-                <span class="x5-p-nxt" id="x5PeriodNext">1050942</span>
-              </div>
-            </div>
-
-            <div class="x5-hero-grid">
-              <div class="x5-timer-box">
-                <div class="x5-timer-num" id="x5Timer30">00:30</div>
-                <div class="x5-timer-sub">30S TIMER</div>
-              </div>
-
-              <div class="x5-bs-box">
-                <span class="x5-bs-cap">SIGNAL SIZE</span>
-                <div class="x5-bs-huge" id="x5BigSmall">BIG</div>
-                <span class="x5-color-mini cm-r" id="x5ColorMini">RED</span>
-              </div>
-            </div>
-
-            <div class="x5-balls-strip" id="x5BallsStrip">
-              <div class="x5-ball ball-lg ball-0" data-n="0">0</div>
-              <div class="x5-ball ball-lg ball-green" data-n="1">1</div>
-              <div class="x5-ball ball-lg ball-red" data-n="2">2</div>
-              <div class="x5-ball ball-lg ball-green" data-n="3">3</div>
-              <div class="x5-ball ball-lg ball-red" data-n="4">4</div>
-              <div class="x5-ball ball-lg ball-5" data-n="5">5</div>
-              <div class="x5-ball ball-lg ball-red" data-n="6">6</div>
-              <div class="x5-ball ball-lg ball-green" data-n="7">7</div>
-              <div class="x5-ball ball-lg ball-red" data-n="8">8</div>
-              <div class="x5-ball ball-lg ball-green" data-n="9">9</div>
-            </div>
-          </div>
+          <div class="x5-title">ST-TEAM-X5</div>
         </div>
-
-        <!-- Right / Bottom Group -->
-        <div id="x5BotSec" class="split-right-part hidden">
-          <div class="x5-hist-panel">
-            <div class="x5-hist-hdr">
-              <span>BALL HISTORY</span>
-              <span>POP NEXT</span>
-            </div>
-            <div class="x5-hist-rows" id="x5HistRows"></div>
-          </div>
-
-          <div class="x5-btn-pair" style="margin-top: 7px;">
-            <button class="x5-btn-red" onclick="syncNowX5()">⚡ AUTO SYNC</button>
-            <button class="x5-btn-dark" onclick="toggleX5()">HIDE</button>
-          </div>
-        </div>
-
+        <span class="x5-live-pill">⚡ BOLT</span>
       </div>
+
+      <div id="x5LockView" class="x5-lock">
+        <div class="x5-radar-box">
+          <div class="x5-radar-spin"></div>
+          <div class="x5-radar-hub" id="x5RadarLogo"></div>
+        </div>
+
+        <div class="x5-sec-txt">SECURITY CHECKING</div>
+
+        <div class="x5-key-box">
+          <input type="password" id="x5PassInput" class="x5-key-in" placeholder="ENTER ACCESS KEY" />
+        </div>
+
+        <div class="x5-btn-pair">
+          <button class="x5-btn-neon" onclick="unlockX5()">VERIFY</button>
+          <button class="x5-btn-dark" onclick="toggleX5()">HIDE MOD</button>
+        </div>
+
+        <div class="x5-err" id="x5Err"></div>
+      </div>
+
+      <div id="x5SignalView" class="x5-main-box hidden">
+        <div class="x5-period-card">
+          <div class="x5-p-col">
+            <span class="x5-p-lbl">PERIOD ID</span>
+            <span class="x5-p-now" id="x5PeriodNow">1050941</span>
+          </div>
+          <div class="x5-p-col x5-p-next-col">
+            <span class="x5-p-lbl">NEXT PERIOD</span>
+            <span class="x5-p-next" id="x5PeriodNext">1050942</span>
+          </div>
+        </div>
+
+        <div class="x5-hero-row">
+          <div class="x5-timer-card">
+            <div class="x5-timer-val" id="x5Timer30">00:30</div>
+            <div class="x5-timer-cap">30S TIMER</div>
+          </div>
+
+          <div class="x5-size-card">
+            <span class="x5-size-cap">ZONE SIGNAL</span>
+            <div class="x5-size-big" id="x5SizeBig">BIG</div>
+            <span class="x5-col-pill cp-g" id="x5ColorPill">GREEN</span>
+          </div>
+        </div>
+
+        <div class="x5-balls-grid" id="x5BallsGrid">
+          <div class="x5-ball ball-lg ball-0" data-n="0">0</div>
+          <div class="x5-ball ball-lg ball-green" data-n="1">1</div>
+          <div class="x5-ball ball-lg ball-red" data-n="2">2</div>
+          <div class="x5-ball ball-lg ball-green" data-n="3">3</div>
+          <div class="x5-ball ball-lg ball-red" data-n="4">4</div>
+          <div class="x5-ball ball-lg ball-5" data-n="5">5</div>
+          <div class="x5-ball ball-lg ball-red" data-n="6">6</div>
+          <div class="x5-ball ball-lg ball-green" data-n="7">7</div>
+          <div class="x5-ball ball-lg ball-red" data-n="8">8</div>
+          <div class="x5-ball ball-lg ball-green" data-n="9">9</div>
+        </div>
+
+        <div class="x5-hist-box">
+          <div class="x5-hist-top">
+            <span>BALL HISTORY</span>
+            <span>30S SYNC</span>
+          </div>
+          <div class="x5-hist-list" id="x5HistList"></div>
+        </div>
+
+        <div class="x5-btn-pair">
+          <button class="x5-btn-neon" onclick="syncX5Now()">⚡ AUTO SYNC</button>
+          <button class="x5-btn-dark" onclick="toggleX5()">HIDE MOD</button>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -800,7 +837,7 @@
     const PASS_KEY = 'TUSHAR4T7';
     const CYCLE_SEC = 30;
     let lastSlot = -1;
-    let cutBusy = false;
+    let boltBusy = false;
 
     function getWorldSlot() {
       const nowSec = Math.floor(Date.now() / 1000);
@@ -819,41 +856,37 @@
       return num % 2 === 0 ? 'ball-red' : 'ball-green';
     }
 
-    function getColorInfo(num) {
-      if (num === 0 || num === 5) return { name: 'VIOLET', cls: 'x5-color-mini cm-v' };
-      if (num % 2 === 0) return { name: 'RED', cls: 'x5-color-mini cm-r' };
-      return { name: 'GREEN', cls: 'x5-color-mini cm-g' };
+    function getColorPill(num) {
+      if (num === 0 || num === 5) return { name: 'VIOLET', cls: 'x5-col-pill cp-v' };
+      if (num % 2 === 0) return { name: 'RED', cls: 'x5-col-pill cp-r' };
+      return { name: 'GREEN', cls: 'x5-col-pill cp-g' };
     }
 
-    function calcSignal(slot) {
-      const num = Math.abs((slot * 17 + 5) % 10);
+    function calcX5Signal(slot) {
+      const num = Math.abs((slot * 7 + 3) % 10);
       const size = num >= 5 ? 'BIG' : 'SMALL';
       return { num, size };
     }
 
-    /* Pop-Pop Animation on Next Round Ball */
-    function popNextRoundBall(nextNum) {
-      document.querySelectorAll('#x5BallsStrip .x5-ball').forEach(ball => {
-        if (Number(ball.dataset.n) === nextNum) {
-          ball.classList.add('next-pop-ball');
-        } else {
-          ball.classList.remove('next-pop-ball');
-        }
+    function highlightNextPopBall(nextNum) {
+      document.querySelectorAll('#x5BallsGrid .x5-ball').forEach(el => {
+        if (Number(el.dataset.n) === nextNum) el.classList.add('gentle-pop');
+        else el.classList.remove('gentle-pop');
       });
     }
 
     function renderHistory(currentSlot) {
-      const wrap = document.getElementById('x5HistRows');
+      const wrap = document.getElementById('x5HistList');
       if (!wrap) return;
       let html = '';
-      for (let i = 1; i <= 4; i++) {
+      for (let i = 1; i <= 3; i++) {
         const s = currentSlot - i;
-        const d = calcSignal(s);
+        const d = calcX5Signal(s);
         html += `
-          <div class="x5-h-row">
+          <div class="x5-hist-item">
             <span>#${getShortPeriod(s)}</span>
-            <div class="x5-h-right">
-              <span class="x5-h-bs">${d.size}</span>
+            <div class="x5-hist-meta">
+              <span class="x5-hist-size">${d.size}</span>
               <span class="x5-ball ball-sm ${getBallClass(d.num)}">${d.num}</span>
             </div>
           </div>
@@ -862,55 +895,49 @@
       wrap.innerHTML = html;
     }
 
-    function renderSlot(slot) {
+    function renderX5Slot(slot) {
       document.getElementById('x5PeriodNow').textContent = getShortPeriod(slot);
       document.getElementById('x5PeriodNext').textContent = getShortPeriod(slot + 1);
 
-      const currentSig = calcSignal(slot);
-      const nextSig = calcSignal(slot + 1);
-      const col = getColorInfo(currentSig.num);
+      const cur = calcX5Signal(slot);
+      const nxt = calcX5Signal(slot + 1);
+      const col = getColorPill(cur.num);
 
-      document.getElementById('x5BigSmall').textContent = currentSig.size;
-      const cm = document.getElementById('x5ColorMini');
-      cm.textContent = col.name;
-      cm.className = col.cls;
+      document.getElementById('x5SizeBig').textContent = cur.size;
+      const pill = document.getElementById('x5ColorPill');
+      pill.textContent = col.name;
+      pill.className = col.cls;
 
-      popNextRoundBall(nextSig.num);
+      highlightNextPopBall(nxt.num);
       renderHistory(slot);
     }
 
-    /* Madara Cuts Panel Top-to-Bottom Into Two Halves & Snaps Back */
-    function playMadaraVerticalCut(afterCutCb) {
-      const unlocked = !document.getElementById('x5TopSec').classList.contains('hidden');
-      if (!unlocked || cutBusy) {
-        if (typeof afterCutCb === 'function') afterCutCb();
+    /* Lightning Strike From Sky When 30s Timer Resets */
+    function triggerSkyLightning(afterStrikeCb) {
+      const unlocked = !document.getElementById('x5SignalView').classList.contains('hidden');
+      if (!unlocked || boltBusy) {
+        if (typeof afterStrikeCb === 'function') afterStrikeCb();
         return;
       }
+      boltBusy = true;
+      const bolt = document.getElementById('x5LightningBolt');
+      const flash = document.getElementById('x5SkyFlash');
 
-      cutBusy = true;
-      const slasher = document.getElementById('madaraSlasher');
-      const vCut = document.getElementById('madaraVerticalCut');
-      const wrap = document.getElementById('x5PanelWrap');
-
-      slasher.classList.add('cut-now');
-      setTimeout(() => {
-        vCut.classList.add('active');
-        wrap.classList.add('splitting');
-        if (typeof afterCutCb === 'function') afterCutCb();
-      }, 180);
+      bolt.classList.add('bolt-hit');
+      flash.classList.add('flash-on');
+      if (typeof afterStrikeCb === 'function') afterStrikeCb();
 
       setTimeout(() => {
-        wrap.classList.remove('splitting');
-        vCut.classList.remove('active');
-      }, 450);
+        flash.classList.remove('flash-on');
+      }, 220);
 
       setTimeout(() => {
-        slasher.classList.remove('cut-now');
-        cutBusy = false;
-      }, 680);
+        bolt.classList.remove('bolt-hit');
+        boltBusy = false;
+      }, 460);
     }
 
-    function syncEngine(initial = false) {
+    function syncX5Engine(initial = false) {
       const { slot, rem } = getWorldSlot();
       const tEl = document.getElementById('x5Timer30');
       if (tEl) {
@@ -921,47 +948,161 @@
         const prevSlot = lastSlot;
         lastSlot = slot;
         if (!initial && prevSlot !== -1) {
-          playMadaraVerticalCut(() => renderSlot(slot));
+          triggerSkyLightning(() => renderX5Slot(slot));
         } else {
-          renderSlot(slot);
+          renderX5Slot(slot);
         }
       }
     }
 
-    function syncNowX5() {
+    function syncX5Now() {
       const { slot } = getWorldSlot();
       lastSlot = slot;
-      playMadaraVerticalCut(() => renderSlot(slot));
+      triggerSkyLightning(() => renderX5Slot(slot));
+    }
+
+    function startX5PulseBg() {
+      const canvas = document.getElementById('x5BgCanvas');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, beat = 0;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      setInterval(() => {
+        ctx.clearRect(0, 0, w, h);
+        beat += 0.14;
+        const pulse = (Math.sin(beat * 2.2) + 1) * 0.5;
+        const radius = 70 + pulse * 140;
+
+        ctx.beginPath();
+        ctx.arc(w / 2, h / 2, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(125, 211, 252, ${0.14 + pulse * 0.24})`;
+        ctx.lineWidth = 2 + pulse * 2.5;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(w / 2, h / 2, radius * 0.58, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(192, 132, 252, ${0.12 + pulse * 0.2})`;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }, 33);
+    }
+
+    function mountX5Logos() {
+      const tpl = document.getElementById('x5LogoTpl');
+      ['x5BubbleLogo', 'x5HeadLogo', 'x5RadarLogo'].forEach(id => {
+        const slot = document.getElementById(id);
+        if (slot) {
+          slot.innerHTML = '';
+          slot.appendChild(tpl.content.cloneNode(true));
+        }
+      });
+    }
+
+    function toggleX5() {
+      document.getElementById('x5Panel').classList.toggle('hidden');
     }
 
     function unlockX5() {
       const val = document.getElementById('x5PassInput').value.trim();
       const err = document.getElementById('x5Err');
       if (val !== PASS_KEY) {
-        err.innerText = 'INVALID ACCESS KEY!';
+        err.innerText = 'WRONG ACCESS KEY!';
         return;
       }
       err.innerText = '';
-      localStorage.setItem('st_x5_madara_unlocked', '1');
-      document.getElementById('x5LockBox').classList.add('hidden');
-      document.getElementById('x5TopSec').classList.remove('hidden');
-      document.getElementById('x5BotSec').classList.remove('hidden');
+      localStorage.setItem('st_x5_bolt_unlocked', '1');
+      document.getElementById('x5LockView').classList.add('hidden');
+      document.getElementById('x5SignalView').classList.remove('hidden');
       lastSlot = -1;
-      syncEngine(true);
+      syncX5Engine(true);
     }
 
-    function toggleX5() {
-      document.getElementById('x5PanelWrap').classList.toggle('hidden');
-    }
+    function attachDrag(el, handle, onTap) {
+      let downFlag = false, movedFlag = false;
+      let sx = 0, sy = 0, x = 0, y = 0, tx = 0, ty = 0;
+      let raf = null;
 
-    (function init() {
-      if (localStorage.getItem('st_x5_madara_unlocked') === '1') {
-        document.getElementById('x5LockBox').classList.add('hidden');
-        document.getElementById('x5TopSec').classList.remove('hidden');
-        document.getElementById('x5BotSec').classList.remove('hidden');
+      function apply() {
+        const maxX = Math.max(6, window.innerWidth - el.offsetWidth - 6);
+        const maxY = Math.max(6, window.innerHeight - el.offsetHeight - 6);
+        x = Math.max(6, Math.min(maxX, tx));
+        y = Math.max(6, Math.min(maxY, ty));
+        el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        raf = null;
       }
-      syncEngine(true);
-      setInterval(() => syncEngine(false), 1000);
+
+      el.setXY = function(nx, ny) {
+        tx = nx;
+        ty = ny;
+        apply();
+      };
+
+      function onStart(e) {
+        if (e.target.closest('button')) return;
+        const pt = e.touches ? e.touches[0] : e;
+        downFlag = true;
+        movedFlag = false;
+        sx = pt.clientX - x;
+        sy = pt.clientY - y;
+      }
+
+      function onMove(e) {
+        if (!downFlag) return;
+        const pt = e.touches ? e.touches[0] : e;
+        const nx = pt.clientX - sx;
+        const ny = pt.clientY - sy;
+        if (Math.abs(nx - x) > 3 || Math.abs(ny - y) > 3) movedFlag = true;
+        tx = nx;
+        ty = ny;
+        if (!raf) raf = requestAnimationFrame(apply);
+      }
+
+      function onEnd() {
+        if (!downFlag) return;
+        downFlag = false;
+        if (!movedFlag && typeof onTap === 'function') onTap();
+      }
+
+      handle.addEventListener('mousedown', onStart);
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onEnd);
+
+      handle.addEventListener('touchstart', onStart, { passive: true });
+      document.addEventListener('touchmove', onMove, { passive: true });
+      document.addEventListener('touchend', onEnd);
+    }
+
+    (function initX5() {
+      startX5PulseBg();
+      mountX5Logos();
+
+      const bubble = document.getElementById('x5Bubble');
+      const panel = document.getElementById('x5Panel');
+      const head = document.getElementById('x5DragHead');
+
+      attachDrag(bubble, bubble, toggleX5);
+      attachDrag(panel, head, null);
+
+      bubble.setXY(14, 65);
+      panel.setXY(
+        Math.max(8, (window.innerWidth - panel.offsetWidth) / 2),
+        Math.max(8, (window.innerHeight - panel.offsetHeight) / 2)
+      );
+
+      if (localStorage.getItem('st_x5_bolt_unlocked') === '1') {
+        document.getElementById('x5LockView').classList.add('hidden');
+        document.getElementById('x5SignalView').classList.remove('hidden');
+      }
+
+      syncX5Engine(true);
+      setInterval(() => syncX5Engine(false), 1000);
     })();
   </script>
 </body>
